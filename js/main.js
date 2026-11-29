@@ -121,12 +121,15 @@ let updateLiveHoursFunction = null;
 const locationData = {
   lenox: {
     name: 'Lenox Square Mall (Food Court)',
+    cardName: 'Lenox Square Mall',
+    area: 'Buckhead • Atlanta, GA',
+    landmark: 'Peachtree Rd NE',
     address: '3393 Peachtree Rd, Atlanta, GA 30326, USA',
+    shortAddress: '3393 Peachtree Rd, Atlanta, GA 30326',
     directionsUrl: 'https://www.google.com/maps/dir//3393+Peachtree+Rd+NE,+Atlanta,+GA+30326,+United+States/@33.8466952,-84.4461499,12z/',
     hoursMonSat: '10:30 am &ndash; 08:00 pm',
     hoursSun: '11:30 am &ndash; 07:00 pm',
     features: ['Food Court Seating', 'Lenox MARTA Station Adjacent', 'Fast Pickup Available'],
-    mapEmbed: 'https://maps.google.com/maps?q=3393%20Peachtree%20Rd%20NE,%20Atlanta,%20GA%2030326&t=&z=15&ie=UTF8&iwloc=&output=embed',
     platforms: [
       {
         name: 'DoorDash',
@@ -144,12 +147,15 @@ const locationData = {
   },
   chamblee: {
     name: 'Chamblee Location (Walmart Shopping Center)',
+    cardName: 'Chamblee Location',
+    area: 'Chamblee • DeKalb County, GA',
+    landmark: 'Chamblee Tucker Rd',
     address: '1891 Chamblee Tucker Rd Ste 4-2, Chamblee, GA 30341',
+    shortAddress: '1891 Chamblee Tucker Rd Ste 4-2, Chamblee, GA 30341',
     directionsUrl: 'https://www.google.com/maps/place/1891+Chamblee+Tucker+Rd+Ste+4-2,+Chamblee,+GA+30341,+USA/@33.8885917,-84.3123581,17z/',
     hoursMonSat: '10:30 am &ndash; 08:45 pm',
     hoursSun: '11:30 am &ndash; 07:45 pm',
     features: ['Free Spacious Parking', 'Walmart Shopping Center', 'Convenient Curbside & Pickup'],
-    mapEmbed: 'https://maps.google.com/maps?q=1891%20Chamblee%20Tucker%20Rd%20Ste%204-2,%20Chamblee,%20GA%2030341&t=&z=15&ie=UTF8&iwloc=&output=embed',
     platforms: [
       {
         name: 'DoorDash',
@@ -181,8 +187,15 @@ function initLocationSwitcher() {
   const locFeatures = document.getElementById('loc-features');
   const locHoursMonSat = document.getElementById('loc-hours-monsat');
   const locHoursSun = document.getElementById('loc-hours-sun');
-  const mapFrame = document.getElementById('loc-map-frame');
   const locDeliveryBtns = document.getElementById('loc-delivery-buttons');
+  const locCardArea = document.getElementById('loc-card-area');
+  const locCardLandmark = document.getElementById('loc-card-landmark');
+  const locCardName = document.getElementById('loc-card-name');
+  const locCardAddress = document.getElementById('loc-card-address');
+  const locMapOpen = document.getElementById('loc-map-open');
+  const locCopyBtn = document.getElementById('loc-copy-address');
+  const locCopyLabel = locCopyBtn ? locCopyBtn.querySelector('span') : null;
+  let copyResetTimer = null;
 
   function renderDeliveryButtons(platforms) {
     if (!locDeliveryBtns || !platforms) return;
@@ -196,6 +209,37 @@ function initLocationSwitcher() {
 
   // Initial render with default active store (lenox)
   renderDeliveryButtons(locationData.lenox.platforms);
+
+  if (locCopyBtn) {
+    locCopyBtn.addEventListener('click', async () => {
+      const data = locationData[currentActiveLocation];
+      const textToCopy = data ? data.shortAddress : '';
+      if (!textToCopy) return;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(textToCopy);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = textToCopy;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'absolute';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        if (locCopyLabel) locCopyLabel.textContent = 'Address Copied!';
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          if (locCopyLabel) locCopyLabel.textContent = 'Copy Address';
+        }, 2200);
+      } catch (err) {
+        console.warn('Copy address failed:', err);
+      }
+    });
+  }
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -211,7 +255,12 @@ function initLocationSwitcher() {
       if (locTitle) locTitle.textContent = data.name;
       if (locAddress) locAddress.textContent = data.address;
       if (locDirections) locDirections.href = data.directionsUrl;
-      if (mapFrame) mapFrame.src = data.mapEmbed;
+      if (locCardArea) locCardArea.textContent = data.area;
+      if (locCardLandmark) locCardLandmark.textContent = data.landmark;
+      if (locCardName) locCardName.textContent = data.cardName;
+      if (locCardAddress) locCardAddress.textContent = data.shortAddress;
+      if (locMapOpen) locMapOpen.href = data.directionsUrl;
+      if (locCopyLabel) locCopyLabel.textContent = 'Copy Address';
       if (locHoursMonSat) locHoursMonSat.innerHTML = `Mon - Sat: ${data.hoursMonSat}`;
       if (locHoursSun) locHoursSun.innerHTML = `Sunday: ${data.hoursSun}`;
 
@@ -526,7 +575,7 @@ function initAnalyticsTracking() {
     }
 
     // 3. Track Directions Clicks (Google Maps)
-    const directionsBtn = e.target.closest('#loc-directions');
+    const directionsBtn = e.target.closest('#loc-directions, #loc-map-open');
     if (directionsBtn) {
       const activeStore = document.getElementById('loc-title')?.textContent.trim() || 'Store Location';
       trackEvent('get_directions_click', {
