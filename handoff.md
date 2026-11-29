@@ -3,31 +3,30 @@
 > 任何 Agent、任何電腦接手前**必讀**；收工時**必更新**。本檔只放交接必需的精簡資訊，詳細脈絡放 Obsidian（若有 L3）。
 
 ## ⏯️ 目前做到哪
-1. **完成 4 組實體電視菜單翻拍照片之「數位原生菜單面板」AI 重構**：
-   - 來源圖檔：`PXL_20261023_162414843`、`162420415`、`162431364`、`162439926`。
-   - 處理成果：校正為正面平視角度、緊密裁切至 16:9 滿版比例、完全去除實體電視邊框/壁掛架與環境雜物、徹底消除玻璃反光眩光與光斑，增強文字與排版銳利度，呈現數位直出質感。
-   - 產出檔案存於 `generated/`（`digital_menu_board_*.png`）。
-2. **完成 1 組餐廳現場實景照之「畫質增強與人臉隱私處理」**：
-   - 來源圖檔：`PXL_20261018_184628247`。
-   - 處理成果：全面提升畫面清晰度、光影與色調質感，並精準對露出達 80% 以上之現場人物面孔進行像素化（Pixelate/馬賽克）隱私防護，維持餐廳環境氛圍。
-   - 產出檔案存於 `generated/`（`enhanced_pixelated_faces_*.png`）。
-3. **正式自訂網域（`wokdragon.com`）全站持續穩定運行中**：
-   - DNS 與 HTTPS 正常，雙分店營業燈號即時連動，聯絡表單原生 Apps Script 與防機器人機制健全運作中。
+1. **完成「Mango Chicken」社群海報生成與三平台（FB / IG / Google Business）貼文準備與發布**：
+   - 直式海報：`generated/mango_chicken_poster_20261129_171155.png`（1024×1536）
+   - IG 1:1 方形海報：`generated/mango_chicken_ig_square_20261129_171443.png`（1024×1024）
+   - Facebook（`Wokdragon Official`）與 Instagram（`@wokdragon.official`）完成上傳與文案填入（IG 已公開發布）；Google 商家檔案（`authuser=1` 下已驗證之 Lenox Square Mall 分店）完成 `Update` 文案與 `Order online`（`https://wokdragon.com/`）連結填寫。
+2. **完成「TikTok 必點五連拍」直式海報輪播組生成與 TikTok Studio 發布**：
+   - 新增 4 張同系列 1024×1536 招牌菜海報：`bourbon_chicken_poster_20261129_180523.png`、`crab_rangoons_poster_20261129_180534.png`、`dragon_fries_poster_20261129_180545.png`、`bubble_tea_poster_20261129_180556.png`。
+   - 搭配 Mango Chicken 海報共 5 張，透過 TikTok Studio Photo Mode 完成上傳與發布（`@wokdragon.official`）。
+3. **將 `generated/` 目錄（11 張 PNG，約 22.8 MB）全數納入 Git 追蹤並推送**：
+   - 包含 11/11 之 4 組數位原生菜單面板與 1 張現場實景畫質增強圖，以及今日產出之 6 張社群海報。
 
 ## 🚦 目前狀態
 - **正式官網 100% 正式上線運作**：`https://wokdragon.com`。
-- 本地新增 `generated/` 目錄，存放本次生成的 5 張高解析 AI 修圖資產（共約 10 MB）。
-- 本地 git 目前有 `generated/` 未追蹤目錄，待確認是否推送到遠端儲存庫或加入 `.gitignore`。
+- **`generated/` 已全數納入 Git 版本控管**，跨電腦同步無須另外備份。
 
 ## ➡️ 下一步
-1. 確認 `generated/` 產出之數位菜單圖資與實景照後續用途（如：是否整合至官網頁面、線上訂餐系統或社群宣傳）。
-2. 確認是否將 `generated/` 納入 Git 追蹤並推送至 GitHub，或保留在本地/雲端備份。
+1. 追蹤本週 Mango Chicken 與 TikTok 5 連拍輪播貼文互動與外送導流表現，規劃 12 月冬季／節慶檔期下一波貼文（例如搭配 `generated/digital_menu_board_*.png` 做數位菜單輪播）。
+2. 處理 Google 商家檔案中 Chamblee 分店（`1891 Chamblee Tucker Rd Ste 4-2`）被標記為 **Duplicate** 的狀態，以利日後獨立發布商家動態。
+3. 評估是否將 `generated/digital_menu_board_*.png` 與現場實景增強照整合至官網頁面。
 
 ## ⚠️ 注意事項
-- 菜單面板與實景圖片目前儲存在 `generated/`，尚未 commit 至 GitHub。
-- 若更換電腦工作，請留意 `generated/` 檔案之同步狀態。
+- Google 商家檔案實際管理權限位於 `authuser=1`（非 `wokdragonsupport@gmail.com`）；後台受瀏覽器安全限制無法自動化上傳圖片，發動態時需手動選圖。
+- TikTok 電腦網頁版左側 `Shop` 導覽項目的「Black Friday: Up to 70% off」是平台 UI 提示氣泡（Tooltip），非貼文內容，手機版瀏覽不受影響。
 
 ## 🕐 最後更新
-- 時間：2026-11-11 23:21
+- 時間：2026-11-29 18:31
 - 更新者：Antigravity @ DESKTOP-V8U57EU
-- Git push：✅ 已推
+- Git push：待推
