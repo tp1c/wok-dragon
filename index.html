@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wokdragon | Contemporary Chinese Flavors in Atlanta, GA</title>
   <meta name="description" content="Wokdragon has been serving freshly made, flavorful Chinese dishes for over 20 years in Atlanta. Visit us at Lenox Square and Chamblee or order online on DoorDash, Uber Eats &amp; Grubhub!">
-  <meta name="keywords" content="Wokdragon, Atlanta Chinese Food, Lenox Square Food Court, Chamblee Chinese Restaurant, Mango Chicken, Bourbon Chicken, Uber Eats Atlanta, DoorDash, Grubhub Chamblee, Bubble Tea Atlanta">
+  <link rel="canonical" href="https://wokdragon.com/">
   
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
@@ -18,8 +18,87 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
 
+  <!-- Structured Data (LocalBusiness / Restaurant) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Restaurant",
+        "name": "Wokdragon - Lenox Square Mall",
+        "url": "https://wokdragon.com/",
+        "image": "https://wokdragon.com/assets/brand/og-image.png",
+        "servesCuisine": "Chinese",
+        "email": "wokdragonsupport@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "3393 Peachtree Rd NE",
+          "addressLocality": "Atlanta",
+          "addressRegion": "GA",
+          "postalCode": "30326",
+          "addressCountry": "US"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:30",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "11:30",
+            "closes": "19:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/wokdragon.official",
+          "https://www.tiktok.com/@wokdragon.official",
+          "https://www.facebook.com/wokdragon.official/"
+        ]
+      },
+      {
+        "@type": "Restaurant",
+        "name": "Wokdragon - Chamblee",
+        "url": "https://wokdragon.com/",
+        "image": "https://wokdragon.com/assets/brand/og-image.png",
+        "servesCuisine": "Chinese",
+        "email": "wokdragonsupport@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1891 Chamblee Tucker Rd Ste 4-2",
+          "addressLocality": "Chamblee",
+          "addressRegion": "GA",
+          "postalCode": "30341",
+          "addressCountry": "US"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:30",
+            "closes": "20:45"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Sunday",
+            "opens": "11:30",
+            "closes": "19:45"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/wokdragon.official",
+          "https://www.tiktok.com/@wokdragon.official",
+          "https://www.facebook.com/wokdragon.official/"
+        ]
+      }
+    ]
+  }
+  </script>
+
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=2.2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.2.5">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXKMFQFT9F"></script>
@@ -165,7 +244,7 @@
             </div>
             <div class="hero-card-info">
               <div>
-                <h3 class="hero-card-name">Famous Mango Chicken</h3>
+                <h2 class="hero-card-name">Famous Mango Chicken</h2>
                 <p class="hero-card-sub">Tender wok-crisped chicken with sweet mango glaze</p>
               </div>
               <button type="button" class="btn btn-primary btn-sm trigger-order-modal" data-dish="Famous Mango Chicken" data-category="Signature">Order</button>
@@ -251,12 +330,12 @@
 
         <!-- Menu Filter Controls -->
         <div class="menu-controls" role="tablist" aria-label="Menu Categories">
-          <button class="filter-btn active" data-filter="all">All Specialties</button>
-          <button class="filter-btn" data-filter="specials">Chef's Specials</button>
-          <button class="filter-btn" data-filter="chicken">Chicken Meals</button>
-          <button class="filter-btn" data-filter="sides">Sides &amp; Appetizers</button>
-          <button class="filter-btn" data-filter="noodles">Rice &amp; Noodles</button>
-          <button class="filter-btn" data-filter="drinks">Bubble Tea &amp; Drinks</button>
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">All Specialties</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="specials">Chef's Specials</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="chicken">Chicken Meals</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="sides">Sides &amp; Appetizers</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="noodles">Rice &amp; Noodles</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="drinks">Bubble Tea &amp; Drinks</button>
         </div>
 
         <!-- Dishes Grid -->
@@ -270,7 +349,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Mango Chicken</h4>
+                <h3 class="dish-title">Mango Chicken</h3>
               </div>
               <p class="dish-desc">Crispy fried chicken breast glazed in a luscious real mango reduction. Atlanta's favorite sweet and savory creation.</p>
               <div class="dish-footer">
@@ -288,7 +367,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Bourbon Chicken</h4>
+                <h3 class="dish-title">Bourbon Chicken</h3>
               </div>
               <p class="dish-desc">Tender bite-sized chicken simmered in our rich, caramelized bourbon glaze with ginger, garlic, and scallions. Deep, smoky and satisfying.</p>
               <div class="dish-footer">
@@ -306,7 +385,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Sweet &amp; Sour Chicken Meal</h4>
+                <h3 class="dish-title">Sweet &amp; Sour Chicken Meal</h3>
               </div>
               <p class="dish-desc">Golden crisp chicken bites tossed in vibrant house-made sweet &amp; tangy sauce with vegetable fried rice.</p>
               <div class="dish-footer">
@@ -324,7 +403,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Crispy Crab Rangoons</h4>
+                <h3 class="dish-title">Crispy Crab Rangoons</h3>
               </div>
               <p class="dish-desc">Delicately folded wontons stuffed with luscious cream cheese and succulent crab meat, fried until golden and crisp. Served with sweet dipping sauce.</p>
               <div class="dish-footer">
@@ -342,7 +421,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Signature Dragon Fries</h4>
+                <h3 class="dish-title">Signature Dragon Fries</h3>
               </div>
               <p class="dish-desc">Crispy golden potatoes tossed with secret Dragon spice blend, aromatic garlic, sweet onions, and herbs. The ultimate addictive side snack.</p>
               <div class="dish-footer">
@@ -360,7 +439,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Hand-Rolled Egg Rolls</h4>
+                <h3 class="dish-title">Hand-Rolled Egg Rolls</h3>
               </div>
               <p class="dish-desc">Crispy pastry wrappers filled with seasoned cabbage, shredded carrots, and savory filling, fried to golden perfection with sweet chili dip.</p>
               <div class="dish-footer">
@@ -378,7 +457,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Traditional Lo Mein</h4>
+                <h3 class="dish-title">Traditional Lo Mein</h3>
               </div>
               <p class="dish-desc">Egg noodles stir-fried in a searing wok with dark soy, scallions, julienned vegetables, and savory aromatics.</p>
               <div class="dish-footer">
@@ -396,7 +475,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Signature Fried Rice</h4>
+                <h3 class="dish-title">Signature Fried Rice</h3>
               </div>
               <p class="dish-desc">Jasmine rice flash-tossed with farm-fresh eggs, sweet peas, crisp carrots, and our savory seasoning blend in a searing hot wok.</p>
               <div class="dish-footer">
@@ -414,7 +493,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Garlic String Beans</h4>
+                <h3 class="dish-title">Garlic String Beans</h3>
               </div>
               <p class="dish-desc">Tender-crisp garden string beans dry-fried in the wok with minced garlic, cracked black pepper, and light soy.</p>
               <div class="dish-footer">
@@ -432,7 +511,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Wok Tossed Mixed Veggies</h4>
+                <h3 class="dish-title">Wok Tossed Mixed Veggies</h3>
               </div>
               <p class="dish-desc">A colorful blend of fresh broccoli, crisp carrots, sweet cabbage, and mushrooms cooked in delicate ginger sauce.</p>
               <div class="dish-footer">
@@ -450,7 +529,7 @@
             </div>
             <div class="dish-content">
               <div class="dish-header">
-                <h4 class="dish-title">Authentic Bubble Tea (Boba)</h4>
+                <h3 class="dish-title">Authentic Bubble Tea (Boba)</h3>
               </div>
               <p class="dish-desc">Refreshing fruit and milk teas brewed fresh, served chilled over chewy brown sugar tapioca pearls with colorful wide straws.</p>
               <div class="dish-footer">
@@ -474,17 +553,17 @@
         </div>
 
         <!-- Location Tab Switcher -->
-        <div class="location-switcher">
-          <button class="loc-tab-btn active" data-loc="lenox">
+        <div class="location-switcher" role="tablist" aria-label="Restaurant Locations">
+          <button type="button" class="loc-tab-btn active" role="tab" aria-selected="true" aria-controls="location-panel" data-loc="lenox">
             <span>📍 Lenox Square Mall (Food Court)</span>
           </button>
-          <button class="loc-tab-btn" data-loc="chamblee">
+          <button type="button" class="loc-tab-btn" role="tab" aria-selected="false" aria-controls="location-panel" data-loc="chamblee">
             <span>📍 Chamblee (Walmart Shopping Center)</span>
           </button>
         </div>
 
         <!-- Location Card -->
-        <div class="location-content-card">
+        <div id="location-panel" class="location-content-card" role="tabpanel">
           <div class="loc-info-pane">
             <h3 id="loc-title">Lenox Square Mall (Food Court)</h3>
             
@@ -653,7 +732,7 @@
         <!-- Google Review CTA Banner -->
         <div class="google-review-banner">
           <div class="review-banner-info">
-            <h4>Had a delicious meal with us recently?</h4>
+            <h3>Had a delicious meal with us recently?</h3>
             <p>Share your dining experience or leave a 5-star review on Google to support our team!</p>
           </div>
           <a href="https://share.google/mG0Pjen1iwc2JEnoh" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -677,7 +756,7 @@
         <div class="contact-card">
           <div id="contact-success" class="contact-success">
             <span style="font-size: 2.5rem;">💌</span>
-            <h4>Message Sent!</h4>
+            <h3>Message Sent!</h3>
             <p>Thank you for reaching out! Your inquiry has been sent to our team at <strong>wokdragonsupport@gmail.com</strong>. We will reply to your email shortly.</p>
           </div>
 
@@ -761,7 +840,7 @@
         </div>
 
         <div class="footer-col">
-          <h5>Quick Links</h5>
+          <h2>Quick Links</h2>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#menu">Our Menu</a></li>
@@ -772,7 +851,7 @@
         </div>
 
         <div class="footer-col">
-          <h5>Locations</h5>
+          <h2>Locations</h2>
           <ul class="footer-links">
             <li><a href="#locations">Lenox Square Mall (Food Court)</a></li>
             <li><a href="#locations">Chamblee (Walmart Center)</a></li>
@@ -781,7 +860,7 @@
         </div>
 
         <div class="footer-col">
-          <h5>Order &amp; Delivery</h5>
+          <h2>Order &amp; Delivery</h2>
           <p style="margin-bottom: 1rem; color: var(--text-secondary);">Craving fresh Chinese cuisine delivered right to your home or office?</p>
           <button type="button" class="btn btn-primary btn-sm trigger-order-modal" style="width: 100%;">
             Order Online
@@ -790,19 +869,19 @@
       </div>
 
       <div class="footer-bottom">
-        <span class="footer-tag">Copyright &copy; 2026 WokDragon &bull; All Rights Reserved.</span>
+        <span class="footer-tag">Copyright &copy; 2026 Wokdragon &bull; All Rights Reserved.</span>
         <span class="footer-tag">Serving Atlanta for Over 20 Years &bull; Lenox Square &amp; Chamblee</span>
       </div>
     </div>
   </footer>
 
   <!-- Location & Delivery Selection Modal -->
-  <div id="order-modal" class="order-modal-backdrop" aria-hidden="true" role="dialog" aria-labelledby="order-modal-title">
+  <div id="order-modal" class="order-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
     <div class="order-modal-card">
       <div class="order-modal-header">
         <div>
           <span class="order-modal-eyebrow">Online Delivery</span>
-          <h3 id="order-modal-title">Choose Your Location</h3>
+          <h2 id="order-modal-title">Choose Your Location</h2>
         </div>
         <button type="button" class="order-modal-close" aria-label="Close modal">&times;</button>
       </div>
@@ -814,7 +893,7 @@
           <div class="order-store-header">
             <div class="order-store-info">
               <span class="order-store-tag">Buckhead &bull; Food Court</span>
-              <h4>Lenox Square Mall</h4>
+              <h3>Lenox Square Mall</h3>
               <p class="order-store-addr">3393 Peachtree Rd, Atlanta, GA 30326</p>
             </div>
             <span class="store-platform-badge">2 Platforms</span>
@@ -836,7 +915,7 @@
           <div class="order-store-header">
             <div class="order-store-info">
               <span class="order-store-tag">Walmart Shopping Center</span>
-              <h4>Chamblee Location</h4>
+              <h3>Chamblee Location</h3>
               <p class="order-store-addr">1891 Chamblee Tucker Rd Ste 4-2, Chamblee, GA 30341</p>
             </div>
             <span class="store-platform-badge">3 Platforms</span>
@@ -865,6 +944,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=2.0.3"></script>
+  <script src="js/main.js?v=2.0.5"></script>
 </body>
 </html>

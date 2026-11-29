@@ -87,8 +87,12 @@ function initMenuFilter() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       // Active state on buttons
-      filterBtns.forEach(b => b.classList.remove('active'));
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
 
       const filterValue = btn.getAttribute('data-filter');
 
@@ -243,8 +247,12 @@ function initLocationSwitcher() {
 
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
 
       const locKey = tab.getAttribute('data-loc');
       const data = locationData[locKey];
@@ -294,12 +302,19 @@ function initLiveHours() {
     if (!statusPill || !statusText) return;
 
     try {
-      // Get current Atlanta time
-      const atlantaTimeStr = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
-      const atlantaDate = new Date(atlantaTimeStr);
-      const day = atlantaDate.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
-      const hour = atlantaDate.getHours();
-      const min = atlantaDate.getMinutes();
+      // Get current Atlanta time reliably across all browser locales
+      const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const partValues = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const day = weekdayMap[partValues.weekday] ?? new Date().getDay();
+      const hour = Number(partValues.hour) % 24;
+      const min = Number(partValues.minute);
       const currentMinutes = hour * 60 + min;
 
       const isChamblee = currentActiveLocation === 'chamblee';
@@ -489,23 +504,50 @@ function initOrderModal() {
 
   const closeBtn = modal.querySelector('.order-modal-close');
   const triggers = document.querySelectorAll('.trigger-order-modal');
+  let lastFocusedElement = null;
 
-  function openModal() {
+  function getFocusableElements() {
+    return Array.from(
+      modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function openModal(triggerEl) {
+    lastFocusedElement = triggerEl || document.activeElement;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    // Force style flush so visibility: visible takes effect before focusing
+    void modal.offsetWidth;
+    if (closeBtn) {
+      closeBtn.focus({ preventScroll: true });
+      requestAnimationFrame(() => {
+        if (modal.classList.contains('is-open') && !modal.contains(document.activeElement)) {
+          closeBtn.focus({ preventScroll: true });
+        }
+      });
+      setTimeout(() => {
+        if (modal.classList.contains('is-open') && !modal.contains(document.activeElement)) {
+          closeBtn.focus({ preventScroll: true });
+        }
+      }, 320);
+    }
   }
 
   function closeModal() {
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function' && document.contains(lastFocusedElement)) {
+      lastFocusedElement.focus();
+    }
+    lastFocusedElement = null;
   }
 
   triggers.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openModal();
+      openModal(btn);
     });
   });
 
@@ -520,8 +562,32 @@ function initOrderModal() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+    if (!modal.classList.contains('is-open')) return;
+
+    if (e.key === 'Escape') {
       closeModal();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      const focusables = getFocusableElements();
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (!modal.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
 }
@@ -564,7 +630,7 @@ function initAnalyticsTracking() {
     const platformBtn = e.target.closest('.btn-doordash, .btn-ubereats, .btn-grubhub');
     if (platformBtn) {
       const storeCard = platformBtn.closest('.order-store-card');
-      const storeName = storeCard ? storeCard.querySelector('h4')?.textContent.trim() : (document.getElementById('loc-title')?.textContent.trim() || 'Active Store');
+      const storeName = storeCard ? storeCard.querySelector('h3, h4')?.textContent.trim() : (document.getElementById('loc-title')?.textContent.trim() || 'Active Store');
       const platformName = platformBtn.classList.contains('btn-doordash') ? 'DoorDash' : (platformBtn.classList.contains('btn-ubereats') ? 'Uber Eats' : 'Grubhub');
 
       trackEvent('delivery_platform_click', {
