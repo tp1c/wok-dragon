@@ -21,39 +21,59 @@ function initNavigation() {
   const toggleBtn = document.querySelector('.mobile-toggle');
   const drawer = document.querySelector('.mobile-drawer');
   const overlay = document.querySelector('.mobile-drawer-overlay');
+  const closeBtn = document.querySelector('.mobile-drawer-close');
   const navLinks = document.querySelectorAll('.mobile-nav-links a');
+  const drawerOrderBtn = drawer ? drawer.querySelector('.trigger-order-modal') : null;
+
+  if (!toggleBtn || !drawer || !overlay) return;
 
   function openDrawer() {
     toggleBtn.classList.add('is-active');
+    toggleBtn.setAttribute('aria-expanded', 'true');
     drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
   }
 
-  function closeDrawer() {
+  function closeDrawer(restoreFocus = false) {
     toggleBtn.classList.remove('is-active');
+    toggleBtn.setAttribute('aria-expanded', 'false');
     drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
     overlay.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (restoreFocus) toggleBtn.focus();
   }
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const isOpen = drawer.classList.contains('is-open');
-      if (isOpen) {
-        closeDrawer();
-      } else {
-        openDrawer();
-      }
-    });
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = drawer.classList.contains('is-open');
+    if (isOpen) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => closeDrawer(true));
   }
 
-  if (overlay) {
-    overlay.addEventListener('click', closeDrawer);
-  }
+  overlay.addEventListener('click', () => closeDrawer());
 
   navLinks.forEach(link => {
-    link.addEventListener('click', closeDrawer);
+    link.addEventListener('click', () => closeDrawer());
+  });
+
+  if (drawerOrderBtn) {
+    drawerOrderBtn.addEventListener('click', () => closeDrawer());
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      closeDrawer(true);
+    }
   });
 }
 
@@ -110,7 +130,7 @@ const locationData = {
     platforms: [
       {
         name: 'DoorDash',
-        url: 'https://www.doordash.com/store/wokdragon-atlanta-1108545/1638594/?srsltid=AfmBOorkehzisPOrJtu10zrl5aYhxTYKJkxMZjz05ZZuDPOXT1faexH0',
+        url: 'https://www.doordash.com/store/wokdragon-atlanta-1108545/1638594/',
         btnClass: 'btn-doordash',
         icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.071 8.41a6.09 6.09 0 0 0-5.397-3.328H1.615A1.614 1.614 0 0 0 .2 7.424a1.614 1.614 0 0 0 1.415 1.728h16.059a2.868 2.868 0 0 1 2.868 2.868 2.868 2.868 0 0 1-2.868 2.868H9.68a1.614 1.614 0 0 0-1.415 1.728 1.614 1.614 0 0 0 1.415 1.728h7.994a6.09 6.09 0 0 0 5.397-3.328 6.09 6.09 0 0 0 0-6.606z"/></svg>'
       },

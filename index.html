@@ -19,7 +19,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="https://img1.wsimg.com/isteam/ip/1dd1871f-f427-4d01-b51b-6800130317b1/1000067544.png/:/rs=w:180,h:180,m">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=2.2.0">
+  <link rel="stylesheet" href="css/style.css?v=2.2.1">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXKMFQFT9F"></script>
@@ -65,8 +65,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
           <span>Order Online</span>
         </button>
-      </div>
-        <button class="mobile-toggle" aria-label="Toggle navigation drawer">
+        <button type="button" class="mobile-toggle" aria-label="Toggle navigation drawer" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
           <span></span>
           <span></span>
@@ -77,10 +76,13 @@
 
   <!-- Mobile Drawer Navigation -->
   <div class="mobile-drawer-overlay"></div>
-  <aside class="mobile-drawer" aria-label="Mobile Navigation Drawer">
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation Drawer" aria-hidden="true">
     <div class="mobile-drawer-top">
-      <div class="brand-logo" style="margin-bottom: 2.5rem;">
-        <img src="assets/brand/wokdragon_logo.png" alt="Wokdragon - the fresh alternative" class="brand-logo-img">
+      <div class="mobile-drawer-header">
+        <div class="brand-logo">
+          <img src="assets/brand/wokdragon_logo.png" alt="Wokdragon - the fresh alternative" class="brand-logo-img">
+        </div>
+        <button type="button" class="mobile-drawer-close" aria-label="Close navigation drawer">&times;</button>
       </div>
       <ul class="mobile-nav-links">
         <li><a href="#home">Home</a></li>
@@ -538,7 +540,7 @@
             <div class="loc-delivery-section">
               <span class="loc-delivery-label">Order Online Delivery:</span>
               <div id="loc-delivery-buttons" class="loc-delivery-buttons">
-                <a href="https://www.doordash.com/store/wokdragon-atlanta-1108545/1638594/?srsltid=AfmBOorkehzisPOrJtu10zrl5aYhxTYKJkxMZjz05ZZuDPOXT1faexH0" target="_blank" rel="noopener noreferrer" class="btn btn-doordash btn-sm">
+                <a href="https://www.doordash.com/store/wokdragon-atlanta-1108545/1638594/" target="_blank" rel="noopener noreferrer" class="btn btn-doordash btn-sm">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.071 8.41a6.09 6.09 0 0 0-5.397-3.328H1.615A1.614 1.614 0 0 0 .2 7.424a1.614 1.614 0 0 0 1.415 1.728h16.059a2.868 2.868 0 0 1 2.868 2.868 2.868 2.868 0 0 1-2.868 2.868H9.68a1.614 1.614 0 0 0-1.415 1.728 1.614 1.614 0 0 0 1.415 1.728h7.994a6.09 6.09 0 0 0 5.397-3.328 6.09 6.09 0 0 0 0-6.606z"/></svg>
                   <span>DoorDash</span>
                 </a>
@@ -752,7 +754,7 @@
 
       <div class="footer-bottom">
         <span class="footer-tag">Copyright &copy; 2026 WokDragon &bull; All Rights Reserved.</span>
-        <span class="footer-tag">Modern Concept &amp; Markup Redesign Prototype</span>
+        <span class="footer-tag">Serving Atlanta for Over 20 Years &bull; Lenox Square &amp; Chamblee</span>
       </div>
     </div>
   </footer>
@@ -781,7 +783,7 @@
             <span class="store-platform-badge">2 Platforms</span>
           </div>
           <div class="order-platform-buttons">
-            <a href="https://www.doordash.com/store/wokdragon-atlanta-1108545/1638594/?srsltid=AfmBOorkehzisPOrJtu10zrl5aYhxTYKJkxMZjz05ZZuDPOXT1faexH0" target="_blank" rel="noopener noreferrer" class="btn btn-doordash">
+            <a href="https://www.doordash.com/store/wokdragon-atlanta-1108545/1638594/" target="_blank" rel="noopener noreferrer" class="btn btn-doordash">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.071 8.41a6.09 6.09 0 0 0-5.397-3.328H1.615A1.614 1.614 0 0 0 .2 7.424a1.614 1.614 0 0 0 1.415 1.728h16.059a2.868 2.868 0 0 1 2.868 2.868 2.868 2.868 0 0 1-2.868 2.868H9.68a1.614 1.614 0 0 0-1.415 1.728 1.614 1.614 0 0 0 1.415 1.728h7.994a6.09 6.09 0 0 0 5.397-3.328 6.09 6.09 0 0 0 0-6.606z"/></svg>
               <span>DoorDash</span>
             </a>
@@ -826,6 +828,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=2.0.0"></script>
+  <script src="js/main.js?v=2.0.1"></script>
 </body>
 </html>

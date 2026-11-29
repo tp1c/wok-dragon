@@ -217,7 +217,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   gap: 0.6rem;
   flex-wrap: wrap;
   position: relative;
-  z-index: 100;
+  z-index: 80;
   border-bottom: 2.5px solid var(--brand-orange);
 }
 .announcement-bar a {
@@ -315,25 +315,50 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 82%; max-width: 360px;
   height: 100vh;
   background: #ffffff;
-  z-index: 95;
-  padding: 5rem 2rem 2.5rem;
+  z-index: 120;
+  padding: 1.5rem 2rem 2.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-left: 1px solid var(--border-glass);
   box-shadow: -10px 0 40px rgba(31, 48, 16, 0.2);
-  transition: right 0.4s var(--ease-spring);
+  visibility: hidden;
+  transition: right 0.4s var(--ease-spring), visibility 0.4s;
 }
-.mobile-drawer.is-open { right: 0; }
+.mobile-drawer.is-open { right: 0; visibility: visible; }
 .mobile-drawer-overlay {
   position: fixed; inset: 0;
   background: rgba(31, 48, 16, 0.45);
   backdrop-filter: blur(3px);
-  z-index: 92;
+  z-index: 110;
   opacity: 0; visibility: hidden;
   transition: all var(--transition-normal);
 }
 .mobile-drawer-overlay.is-open { opacity: 1; visibility: visible; }
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.mobile-drawer-close {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+.mobile-drawer-close:hover {
+  background: var(--brand-pink);
+  color: #ffffff;
+}
 .mobile-nav-links { list-style: none; display: flex; flex-direction: column; gap: 1.3rem; }
 .mobile-nav-links a {
   font-size: 1.2rem; font-weight: 700;
@@ -864,15 +889,16 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .footer-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
-  body { padding-bottom: 70px; }
+  body { padding-bottom: 84px; }
   .mobile-sticky-bar { display: block; }
   .header-actions .btn-doordash, .header-actions .btn-order-online { display: none; }
   .header-inner { height: 86px; }
   .brand-logo-img { height: 74px; }
   .hero { min-height: auto; padding: 3rem 0 4rem; }
   .hero-overlay { background: rgba(255, 255, 255, 0.88); }
-  .hero-metrics { grid-template-columns: repeat(3, 1fr); gap: 1rem; width: 100%; }
+  .hero-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: 100%; }
   .metric-num { font-size: 1.5rem; }
+  .metric-label { font-size: 0.68rem; letter-spacing: 0.03em; line-height: 1.35; }
   .features-grid, .menu-grid, .reviews-grid { grid-template-columns: 1fr; }
   .location-content-card { padding: 1.8rem; }
   .location-switcher { flex-direction: column; align-items: stretch; }
@@ -881,7 +907,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .contact-row { grid-template-columns: 1fr; gap: 0; }
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .section { padding: 4.5rem 0; }
-  .hero-card-taste-badge { right: 0; }
+  .hero-card-taste-badge { position: static; margin-top: 0.9rem; width: 100%; justify-content: center; box-shadow: var(--shadow-sm); }
+  .order-modal-card { padding: 1.5rem 1.25rem; }
+  .order-store-card { padding: 1rem 1.05rem; }
 }
 
 /* ==========================================================================
@@ -1006,16 +1034,24 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
   margin-bottom: 0.85rem;
 }
 
+.order-store-info {
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
 .order-store-tag {
+  display: block;
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--brand-green-deep);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  line-height: 1.35;
 }
 
 .order-store-info h4 {
