@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wokdragon | Staff Coupon Validator</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="stylesheet" href="../css/style.css?v=2.2.5">
+  <link rel="stylesheet" href="../css/coupon.css?v=1.0.0">
+</head>
+<body class="coupon-body">
+  <header class="coupon-topbar">
+    <div class="container coupon-topbar-inner">
+      <a href="../index.html" class="coupon-brand-link" aria-label="Wokdragon Home">
+        <img src="../assets/brand/wokdragon_logo.png" alt="Wokdragon">
+      </a>
+      <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+        <span id="staff-badge" class="coupon-portal-badge">Staff Portal</span>
+        <a href="../admin/" id="btn-open-admin" class="btn-outline btn-sm-pill hidden">Coupon Admin</a>
+        <button type="button" id="btn-sign-out" class="btn-outline btn-sm-pill hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="coupon-main">
+    <div class="container">
+      <div class="portal-shell-narrow">
+
+        <!-- Sign-in View -->
+        <section id="login-section" class="portal-card">
+          <h2>Employee Sign In</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.1rem; font-size: 0.92rem;">
+            Sign in with your Wokdragon store account to scan QR codes or verify 6-character coupon codes.
+          </p>
+          <div id="login-error" class="alert-banner alert-error hidden"></div>
+          <form id="login-form" class="form-grid">
+            <div class="field-group">
+              <label for="login-email" class="field-label">Store Email</label>
+              <input id="login-email" type="email" class="field-input" placeholder="wokdragonsupport+lenox@gmail.com" required autocomplete="username">
+            </div>
+            <div class="field-group">
+              <label for="login-password" class="field-label">Password</label>
+              <input id="login-password" type="password" class="field-input" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="btn-login" class="btn-brand">Sign In to Register Tool</button>
+          </form>
+        </section>
+
+        <!-- Authenticated Staff Scanner & Manual Entry -->
+        <section id="staff-workspace" class="hidden">
+          <div class="portal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom: 0.9rem;">
+              <div>
+                <h2 style="margin-bottom:0.15rem;">Verify Coupon</h2>
+                <p id="staff-store-subtitle" style="font-size:0.85rem; color:var(--text-muted);"></p>
+              </div>
+              <div id="admin-store-picker-wrap" class="hidden">
+                <select id="admin-store-picker" class="field-select" aria-label="Redeeming store">
+                  <option value="lenox">Redeeming at: Lenox Square</option>
+                  <option value="chamblee">Redeeming at: Chamblee</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Method 1 & 2: Camera Scanner (Phone Screen or Printed QR) + Image Upload Fallback -->
+            <div class="scanner-box">
+              <div id="qr-reader-placeholder" style="padding:1.25rem; text-align:center;">
+                <p style="margin-bottom:0.8rem; font-size:0.92rem;">Scan customer phone screen, printed QR card, or QR image</p>
+                <div style="display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+                  <button type="button" id="btn-start-scan" class="btn-brand">Open Camera Scanner</button>
+                  <button type="button" id="btn-scan-file" class="btn-outline" style="background:rgba(255,255,255,0.94);">Upload QR Image</button>
+                </div>
+                <input id="qr-file-input" type="file" accept="image/*" class="hidden">
+              </div>
+              <div id="qr-reader" class="hidden"></div>
+            </div>
+            <div id="scanner-controls" class="hidden" style="text-align:center; margin-bottom: 1rem;">
+              <button type="button" id="btn-stop-scan" class="btn-outline btn-sm-pill">Pause Camera</button>
+            </div>
+
+            <!-- Method 3: 6-Character Manual Code Entry -->
+            <form id="manual-form" class="form-grid" style="margin-top:0.75rem;">
+              <div class="field-group">
+                <label for="manual-code-input" class="field-label">Or Enter 6-Character Code Manually (e.g. 7K4M9P)</label>
+                <input
+                  id="manual-code-input"
+                  type="text"
+                  class="field-input manual-code-input"
+                  maxlength="12"
+                  placeholder="7K4-M9P"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                >
+              </div>
+              <button type="submit" id="btn-check-manual" class="btn-outline">Check Code</button>
+            </form>
+
+            <!-- Lookup / Redemption Result -->
+            <div id="lookup-feedback" class="hidden"></div>
+          </div>
+
+          <!-- Recent Shift Redemptions -->
+          <div class="portal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <h3 style="margin-bottom:0;">Recent Redemptions</h3>
+              <button type="button" id="btn-refresh-recent" class="btn-outline btn-sm-pill">Refresh</button>
+            </div>
+            <div id="recent-list" style="font-size:0.88rem; color:var(--text-secondary);">Loading...</div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="../js/coupon-config.js?v=1.0.0"></script>
+  <script src="../js/staff-portal.js?v=1.0.0"></script>
+</body>
+</html>

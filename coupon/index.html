@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wokdragon | Loyalty E-Coupon</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/style.css?v=2.2.5">
+  <link rel="stylesheet" href="../css/coupon.css?v=1.0.0">
+</head>
+<body class="coupon-body">
+  <header class="coupon-topbar">
+    <div class="container coupon-topbar-inner">
+      <a href="../index.html" class="coupon-brand-link" aria-label="Wokdragon Home">
+        <img src="../assets/brand/wokdragon_logo.png" alt="Wokdragon - the fresh alternative">
+      </a>
+      <span class="coupon-portal-badge">Loyalty E-Coupon</span>
+    </div>
+  </header>
+
+  <main class="coupon-main">
+    <div class="container">
+      <div class="pass-shell">
+        <div id="coupon-loading" class="portal-card" style="text-align:center;">
+          <h2>Loading your coupon...</h2>
+          <p style="color: var(--text-secondary);">Verifying reward details.</p>
+        </div>
+
+        <div id="coupon-error" class="portal-card hidden" style="text-align:center;">
+          <h2>Coupon Not Found</h2>
+          <p id="coupon-error-msg" style="color: var(--text-secondary); margin-bottom: 1.25rem;">
+            This coupon link appears invalid or incomplete. Please check the link or ask a Wokdragon team member for help.
+          </p>
+          <a href="../index.html" class="btn-brand">Visit Wokdragon.com</a>
+        </div>
+
+        <article id="coupon-card" class="pass-card hidden" aria-live="polite">
+          <div class="pass-hero">
+            <span id="pass-campaign" class="pass-campaign">Loyalty Reward</span>
+            <h1 id="pass-discount" class="pass-discount">—</h1>
+            <p id="pass-min-spend" class="pass-sub">No minimum purchase</p>
+          </div>
+
+          <div id="pass-status-strip" class="pass-status-strip status-active">
+            <span id="pass-status-text">Ready to Redeem</span>
+          </div>
+
+          <div class="pass-qr-zone">
+            <div id="pass-qr-frame" class="pass-qr-frame" aria-label="Coupon QR Code"></div>
+            <div>
+              <div id="pass-manual-code" class="pass-manual-code">WD ------</div>
+              <p class="pass-manual-hint">Show this QR code (or 6-character code) to our cashier at checkout</p>
+            </div>
+          </div>
+
+          <div class="pass-details">
+            <div id="pass-customer-row" class="pass-detail-row hidden">
+              <span class="pass-detail-label">Prepared For</span>
+              <span id="pass-customer" class="pass-detail-val">—</span>
+            </div>
+            <div class="pass-detail-row">
+              <span class="pass-detail-label">Valid Location</span>
+              <span id="pass-location" class="pass-detail-val">—</span>
+            </div>
+            <div class="pass-detail-row">
+              <span class="pass-detail-label">Expires</span>
+              <span id="pass-expires" class="pass-detail-val">—</span>
+            </div>
+            <div id="pass-redeemed-row" class="pass-detail-row hidden">
+              <span class="pass-detail-label">Redeemed</span>
+              <span id="pass-redeemed" class="pass-detail-val">—</span>
+            </div>
+          </div>
+        </article>
+
+        <div style="text-align:center; margin-top: 1.5rem;" class="no-print">
+          <button type="button" id="btn-print-coupon" class="btn-outline hidden" onclick="window.print()">Print This Coupon</button>
+          <a href="../index.html#locations" class="btn-outline" style="margin-left: 0.4rem;">Store Locations &amp; Hours</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="../js/coupon-config.js?v=1.0.0"></script>
+  <script src="../js/coupon-view.js?v=1.0.0"></script>
+</body>
+</html>

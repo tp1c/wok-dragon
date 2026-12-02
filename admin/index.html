@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wokdragon | Coupon Manager Admin</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+  <link rel="stylesheet" href="../css/style.css?v=2.2.5">
+  <link rel="stylesheet" href="../css/coupon.css?v=1.0.0">
+</head>
+<body class="coupon-body">
+  <header class="coupon-topbar no-print">
+    <div class="container coupon-topbar-inner">
+      <a href="../index.html" class="coupon-brand-link" aria-label="Wokdragon Home">
+        <img src="../assets/brand/wokdragon_logo.png" alt="Wokdragon">
+      </a>
+      <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+        <span id="admin-badge" class="coupon-portal-badge">Coupon Admin</span>
+        <a href="../staff/" class="btn-outline btn-sm-pill">Open Staff Scanner</a>
+        <button type="button" id="btn-admin-signout" class="btn-outline btn-sm-pill hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="coupon-main">
+    <div class="container">
+
+      <!-- Sign-in View -->
+      <div id="admin-login-wrap" class="portal-shell-narrow">
+        <section class="portal-card">
+          <h2>Manager Sign In</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.1rem; font-size: 0.92rem;">
+            Sign in with your Wokdragon owner/manager account to issue QR coupons and print loyalty cards.
+          </p>
+          <div id="admin-login-error" class="alert-banner alert-error hidden"></div>
+          <form id="admin-login-form" class="form-grid">
+            <div class="field-group">
+              <label for="admin-email" class="field-label">Manager Email</label>
+              <input id="admin-email" type="email" class="field-input" placeholder="wokdragonsupport+admin@gmail.com" required autocomplete="username">
+            </div>
+            <div class="field-group">
+              <label for="admin-password" class="field-label">Password</label>
+              <input id="admin-password" type="password" class="field-input" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="btn-admin-login" class="btn-brand">Sign In to Coupon Admin</button>
+          </form>
+        </section>
+      </div>
+
+      <!-- Authenticated Admin Dashboard -->
+      <div id="admin-workspace" class="portal-shell hidden">
+
+        <!-- Stats Strip -->
+        <section class="stats-grid no-print" aria-label="Coupon Summary">
+          <div class="stat-tile">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">Total Issued</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" id="stat-active" style="color:#245700;">0</div>
+            <div class="stat-label">Active</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" id="stat-redeemed" style="color:var(--brand-pink);">0</div>
+            <div class="stat-label">Redeemed</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num" id="stat-expired" style="color:var(--brand-orange);">0</div>
+            <div class="stat-label">Expired / Void</div>
+          </div>
+        </section>
+
+        <!-- Create Coupons Form -->
+        <section class="portal-card no-print">
+          <h2>Issue New QR Coupon(s)</h2>
+          <div id="create-alert" class="alert-banner hidden"></div>
+          <form id="create-form" class="form-grid">
+            <div class="form-grid form-grid-3">
+              <div class="field-group">
+                <label for="f-campaign" class="field-label">Campaign / Title</label>
+                <input id="f-campaign" type="text" class="field-input" value="Loyalty Reward" required maxlength="60">
+              </div>
+              <div class="field-group">
+                <label for="f-type" class="field-label">Discount Type</label>
+                <select id="f-type" class="field-select">
+                  <option value="percentage">Percentage Off (%)</option>
+                  <option value="fixed">Fixed Dollar Off ($)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="f-value" class="field-label" id="lbl-value">Discount (%)</label>
+                <input id="f-value" type="number" step="0.01" min="0.01" max="100" value="15" class="field-input" required>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-3">
+              <div class="field-group">
+                <label for="f-days" class="field-label">Valid For (Days)</label>
+                <input id="f-days" type="number" min="1" max="3650" value="30" class="field-input" required>
+                <div class="chip-row" style="margin-top:0.3rem;">
+                  <button type="button" class="chip-btn day-chip" data-days="7">7d</button>
+                  <button type="button" class="chip-btn day-chip" data-days="14">14d</button>
+                  <button type="button" class="chip-btn day-chip active" data-days="30">30d</button>
+                  <button type="button" class="chip-btn day-chip" data-days="60">60d</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="f-min-spend" class="field-label">Minimum Spend ($)</label>
+                <input id="f-min-spend" type="number" step="0.01" min="0" value="0" class="field-input">
+              </div>
+              <div class="field-group">
+                <label for="f-location" class="field-label">Valid Location</label>
+                <select id="f-location" class="field-select">
+                  <option value="all">Both Locations (Lenox &amp; Chamblee)</option>
+                  <option value="lenox">Lenox Square Mall Only</option>
+                  <option value="chamblee">Chamblee Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-3">
+              <div class="field-group">
+                <label for="f-qty" class="field-label">Quantity (1 = single, up to 100 = batch)</label>
+                <input id="f-qty" type="number" min="1" max="100" value="1" class="field-input" required>
+              </div>
+              <div class="field-group">
+                <label for="f-customer" class="field-label">Customer Name / Label (Optional)</label>
+                <input id="f-customer" type="text" class="field-input" placeholder="e.g. Sarah W. or VIP Batch" maxlength="80">
+              </div>
+              <div class="field-group">
+                <label for="f-notes" class="field-label">Internal Note (Optional)</label>
+                <input id="f-notes" type="text" class="field-input" placeholder="Only visible to staff/admin" maxlength="120">
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" id="btn-generate" class="btn-brand">Generate Unique QR Coupon(s)</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Printable QR Cards Preview -->
+        <section id="print-sheet-card" class="portal-card hidden">
+          <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+            <div>
+              <h2 style="margin-bottom:0.15rem;" id="print-sheet-title">Ready to Share or Print</h2>
+              <p style="font-size:0.86rem; color:var(--text-secondary);">
+                Share the customer link, download PNG, or click Print Cards to print cut-out loyalty cards.
+              </p>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn-brand btn-sm-pill" onclick="window.print()">Print QR Cards</button>
+              <button type="button" id="btn-close-sheet" class="btn-outline btn-sm-pill">Hide</button>
+            </div>
+          </div>
+          <div id="print-cards-grid" class="print-cards-grid"></div>
+        </section>
+
+        <!-- Coupon Ledger Table -->
+        <section class="portal-card no-print">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:1rem;">
+            <h2 style="margin-bottom:0;">Issued Coupons</h2>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+              <input id="filter-search" type="search" class="field-input" style="width:210px; padding:0.48rem 0.75rem;" placeholder="Search code or customer...">
+              <select id="filter-status" class="field-select" style="width:140px; padding:0.48rem 0.75rem;">
+                <option value="all">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="redeemed">Redeemed</option>
+                <option value="expired">Expired</option>
+                <option value="revoked">Revoked</option>
+              </select>
+              <button type="button" id="btn-refresh-list" class="btn-outline btn-sm-pill">Refresh</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="coupon-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Offer</th>
+                  <th>Customer / Campaign</th>
+                  <th>Location</th>
+                  <th>Expires (ET)</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="coupons-tbody">
+                <tr><td colspan="7">Loading coupons...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="../js/coupon-config.js?v=1.0.0"></script>
+  <script src="../js/admin-portal.js?v=1.0.0"></script>
+</body>
+</html>

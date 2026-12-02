@@ -1,0 +1,210 @@
+/**
+ * Shared configuration, formatting, QR rendering, and Supabase helpers
+ * for Wok Dragon Electronic QR Coupon System.
+ */
+(function (global) {
+  'use strict';
+
+  var CONFIG = {
+    supabaseUrl: 'https://zhtvpedofdsmpmbqrwbo.supabase.co',
+    supabaseKey: 'sb_publishable__z8rON3__kM81fGdgvnJ9A_me5q2Hvq',
+    publicCouponOrigin: 'https://wokdragon.com',
+    timezone: 'America/New_York'
+  };
+
+  var STORE_LABELS = {
+    all: 'Lenox Square & Chamblee',
+    lenox: 'Lenox Square Mall',
+    chamblee: 'Chamblee (Walmart Center)'
+  };
+
+  var STORE_SHORT = {
+    all: 'All Locations',
+    lenox: 'Lenox Square',
+    chamblee: 'Chamblee'
+  };
+
+  function createClient() {
+    if (!global.supabase || typeof global.supabase.createClient !== 'function') {
+      throw new Error('Supabase SDK failed to load.');
+    }
+    return global.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatDiscount(coupon) {
+    if (!coupon) return '';
+    var val = Number(coupon.discount_value);
+    if (coupon.discount_type === 'percentage') {
+      var pct = Number.isInteger(val) ? val : val.toFixed(1).replace(/\.0$/, '');
+      return pct + '% OFF';
+    }
+    var amt = Number.isInteger(val) ? val : val.toFixed(2);
+    return '$' + amt + ' OFF';
+  }
+
+  function formatMinSpend(minSpend) {
+    var num = Number(minSpend || 0);
+    if (num <= 0) return 'No minimum purchase';
+    return 'Min. spend $' + (Number.isInteger(num) ? num : num.toFixed(2));
+  }
+
+  function formatShortCode(code, withPrefix) {
+    var clean = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var grouped = clean.length === 6 ? clean.slice(0, 3) + '-' + clean.slice(3) : clean;
+    return withPrefix ? 'WD ' + grouped : grouped;
+  }
+
+  function normalizeManualInput(raw) {
+    var text = String(raw || '').trim();
+    var match = text.match(/[?&]t=([A-Za-z0-9]+)/);
+    if (match) return match[1].toUpperCase();
+    var clean = text.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (clean.length === 8 && clean.slice(0, 2) === 'WD') {
+      clean = clean.slice(2);
+    }
+    return clean;
+  }
+
+  function buildCouponUrl(qrToken) {
+    return CONFIG.publicCouponOrigin + '/coupon/?t=' + encodeURIComponent(qrToken);
+  }
+
+  function formatEasternDate(isoString) {
+    if (!isoString) return '—';
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: CONFIG.timezone,
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    }).format(new Date(isoString));
+  }
+
+  function formatEasternDateTime(isoString) {
+    if (!isoString) return '—';
+    return new Intl.DateTimeFormat('en-US', {
+      timeZone: CONFIG.timezone,
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    }).format(new Date(isoString)) + ' ET';
+  }
+
+  function getRemainingText(expiresIso) {
+    var diffMs = new Date(expiresIso).getTime() - Date.now();
+    if (diffMs <= 0) return 'Expired';
+    var totalHours = Math.ceil(diffMs / 3600000);
+    if (totalHours < 24) {
+      return totalHours === 1 ? 'Expires in ~1 hour' : 'Expires in ' + totalHours + ' hours';
+    }
+    var days = Math.ceil(diffMs / 86400000);
+    return days === 1 ? '1 day left' : days + ' days left';
+  }
+
+  function getStoreLabel(loc, shortMode) {
+    var map = shortMode ? STORE_SHORT : STORE_LABELS;
+    return map[loc] || STORE_LABELS.all;
+  }
+
+  function renderQrSvg(text, cellSize, margin) {
+    if (typeof global.qrcode !== 'function') {
+      throw new Error('QR code library not loaded.');
+    }
+    var qr = global.qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    return qr.createSvgTag({
+      cellSize: cellSize || 6,
+      margin: margin != null ? margin : 2,
+      scalable: true
+    });
+  }
+
+  function downloadQrPng(coupon) {
+    if (typeof global.qrcode !== 'function') return;
+    var url = buildCouponUrl(coupon.qr_token);
+    var qr = global.qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+
+    var count = qr.getModuleCount();
+    var scale = 10;
+    var pad = 40;
+    var qrSize = count * scale;
+    var width = qrSize + pad * 2;
+    var height = width + 145;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    var ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = '#171b00';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('WOK DRAGON  |  ' + formatDiscount(coupon), width / 2, 34);
+
+    var topOffset = 54;
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        ctx.fillStyle = qr.isDark(r, c) ? '#171b00' : '#ffffff';
+        ctx.fillRect(pad + c * scale, topOffset + r * scale, scale, scale);
+      }
+    }
+
+    var textBase = topOffset + qrSize + 36;
+    ctx.fillStyle = '#d60270';
+    ctx.font = 'bold 30px monospace';
+    ctx.fillText(formatShortCode(coupon.short_code, true), width / 2, textBase);
+
+    ctx.fillStyle = '#4a5416';
+    ctx.font = '18px sans-serif';
+    ctx.fillText(
+      getStoreLabel(coupon.valid_location, true) + '  •  Exp ' + formatEasternDate(coupon.expires_at),
+      width / 2,
+      textBase + 34
+    );
+
+    var link = document.createElement('a');
+    link.download = 'wokdragon-coupon-' + coupon.short_code + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  global.WokCoupon = {
+    CONFIG: CONFIG,
+    createClient: createClient,
+    escapeHtml: escapeHtml,
+    formatDiscount: formatDiscount,
+    formatMinSpend: formatMinSpend,
+    formatShortCode: formatShortCode,
+    normalizeManualInput: normalizeManualInput,
+    buildCouponUrl: buildCouponUrl,
+    formatEasternDate: formatEasternDate,
+    formatEasternDateTime: formatEasternDateTime,
+    getRemainingText: getRemainingText,
+    getStoreLabel: getStoreLabel,
+    renderQrSvg: renderQrSvg,
+    downloadQrPng: downloadQrPng
+  };
+})(window);

@@ -29,6 +29,7 @@ Wok Dragon/
 │   ├── qa_reviewer.md        # 代碼與品管審查員規格
 │   └── tech_planner.md       # 架構規劃師規格
 ├── .tasks/          # 任務黑板與卡片
+│   ├── TASK-001.md           # 電子 QR Code 優惠券系統任務卡
 │   └── template.md           # 任務卡標準範本
 ├── docs/            # 協同通訊協議與技術規範
 │   └── TASK_PROTOCOL.md      # 任務派發與多 Agent 通訊協議
@@ -38,13 +39,24 @@ Wok Dragon/
 ├── CNAME            # GitHub Pages 自訂網域配置 (wokdragon.com)
 ├── .gitignore       # Git 忽略清單
 ├── index.html       # 現代化響應式單頁官網原型 (HTML5)
+├── coupon/
+│   └── index.html   # 顧客電子優惠券檢視頁 (/coupon/?t=...)
+├── staff/
+│   └── index.html   # 員工手機掃碼與 6 碼手動核銷頁 (/staff/)
+├── admin/
+│   └── index.html   # 管理員發券與可列印 QR 卡片後台 (/admin/)
 ├── assets/
 │   └── dishes/      # 官方料理與節慶活動相片牆本地圖資
 ├── generated/       # AI 生成之數位菜單面板與實景修圖資產
 ├── css/
+│   ├── coupon.css   # 電子優惠券系統專屬 RWD 與列印樣式
 │   └── style.css    # 現代白綠 Sweetgreen 設計系統、微動畫與跨裝置 RWD 樣式
 ├── js/
-│   └── main.js      # 抽屜導覽、菜單多標籤即時分類、即時美東營業時間、雙分店切換
+│   ├── admin-portal.js  # 管理員批次發券、列印排版與列表控制
+│   ├── coupon-config.js # Supabase 公開設定與 QR/格式共用工具
+│   ├── coupon-view.js   # 顧客電子優惠券渲染與狀態驗證
+│   ├── main.js          # 抽屜導覽、菜單多標籤即時分類、即時美東營業時間、雙分店切換
+│   └── staff-portal.js  # 員工相機掃碼、圖片上傳解碼與 6 碼手動核銷
 └── pics/            # 使用者上傳備用高解析圖資 (如 Bourbon Chicken 實拍照)
 ```
 
