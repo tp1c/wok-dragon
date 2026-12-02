@@ -574,6 +574,31 @@
   margin-top: 0.3rem;
 }
 
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap .field-input {
+  padding-right: 4.4rem;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.55rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  color: var(--brand-green-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.password-toggle-btn:hover {
+  background: var(--border-subtle);
+}
+
 .hidden {
   display: none !important;
 }

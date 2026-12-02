@@ -191,6 +191,22 @@
     link.click();
   }
 
+  function initPasswordToggles() {
+    document.querySelectorAll('.password-toggle-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-target');
+        var input = targetId ? document.getElementById(targetId) : null;
+        if (!input) return;
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+        btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initPasswordToggles);
+
   global.WokCoupon = {
     CONFIG: CONFIG,
     createClient: createClient,

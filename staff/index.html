@@ -37,11 +37,14 @@
           <form id="login-form" class="form-grid">
             <div class="field-group">
               <label for="login-email" class="field-label">Store Email</label>
-              <input id="login-email" type="email" class="field-input" placeholder="wokdragonsupport+lenox@gmail.com" required autocomplete="username">
+              <input id="login-email" type="email" class="field-input" placeholder="wokdragonsupport+lenox@gmail.com" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false">
             </div>
             <div class="field-group">
               <label for="login-password" class="field-label">Password</label>
-              <input id="login-password" type="password" class="field-input" required autocomplete="current-password">
+              <div class="password-wrap">
+                <input id="login-password" type="password" class="field-input" required autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+                <button type="button" class="password-toggle-btn" data-target="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+              </div>
             </div>
             <button type="submit" id="btn-login" class="btn-brand">Sign In to Register Tool</button>
           </form>
