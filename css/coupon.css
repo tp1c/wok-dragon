@@ -153,6 +153,28 @@
   display: block;
 }
 
+.qr-logo-wrap {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+.qr-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 22%;
+  height: 22%;
+  padding: 3px;
+  background: #ffffff;
+  border-radius: 10px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 .pass-card.is-inactive .pass-qr-frame {
   opacity: 0.35;
   filter: grayscale(1);

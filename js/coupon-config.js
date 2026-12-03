@@ -123,18 +123,46 @@
     return map[loc] || STORE_LABELS.all;
   }
 
+  var DRAGON_HEAD_SRC = '../assets/brand/dragon-head.png';
+
+  function loadImage(src) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = src;
+    });
+  }
+
+  function fillRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+    ctx.fill();
+  }
+
   function renderQrSvg(text, cellSize, margin) {
     if (typeof global.qrcode !== 'function') {
       throw new Error('QR code library not loaded.');
     }
-    var qr = global.qrcode(0, 'M');
+    var qr = global.qrcode(0, 'H');
     qr.addData(text);
     qr.make();
-    return qr.createSvgTag({
+    var svg = qr.createSvgTag({
       cellSize: cellSize || 6,
       margin: margin != null ? margin : 2,
       scalable: true
     });
+    return (
+      '<div class="qr-logo-wrap">' +
+        svg +
+        '<img src="' + DRAGON_HEAD_SRC + '" alt="" class="qr-center-logo">' +
+      '</div>'
+    );
   }
 
   async function downloadQrPng(coupon) {
@@ -150,8 +178,10 @@
       }
     }
 
+    var dragonImg = await loadImage(DRAGON_HEAD_SRC);
+
     var url = buildCouponUrl(coupon.qr_token);
-    var qr = global.qrcode(0, 'M');
+    var qr = global.qrcode(0, 'H');
     qr.addData(url);
     qr.make();
 
@@ -196,6 +226,23 @@
         ctx.fillStyle = qr.isDark(r, c) ? '#171b00' : '#ffffff';
         ctx.fillRect(pad + c * scale, topOffset + r * scale, scale, scale);
       }
+    }
+
+    if (dragonImg) {
+      var badgeSize = Math.round(qrSize * 0.22);
+      var bx = Math.round(pad + (qrSize - badgeSize) / 2);
+      var by = Math.round(topOffset + (qrSize - badgeSize) / 2);
+      ctx.fillStyle = '#ffffff';
+      fillRoundedRect(ctx, bx, by, badgeSize, badgeSize, Math.round(badgeSize * 0.2));
+
+      var logoPad = Math.round(badgeSize * 0.08);
+      ctx.drawImage(
+        dragonImg,
+        bx + logoPad,
+        by + logoPad,
+        badgeSize - logoPad * 2,
+        badgeSize - logoPad * 2
+      );
     }
 
     var textBase = topOffset + qrSize + 36;
