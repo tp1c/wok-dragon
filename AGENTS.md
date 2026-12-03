@@ -13,6 +13,7 @@ Wok Dragon 餐飲品牌企劃，涵蓋品牌核心定位、品牌概念發想、
 - [x] 階段一：品牌核心定位與目標客群分析（市場區隔、品牌故事與價值主張）
 - [x] 階段二：品牌視覺與跨裝置官網原型規劃（風格調性、識別元素、菜單設計架構、現代化響應式 Markup）
 - [x] 階段三：菜色設計與營運推廣方案（核心菜品組合、頂級商業美食攝影、自訂網域 wokdragon.com 正式上線）
+- [x] 階段四：電子 QR Code 優惠券系統上線（Supabase RLS 後端、`/admin/` 發券列印、`/staff/` 手機掃碼與 6 碼核銷、`/coupon/` 顧客券面）
 
 ## 專案範疇 (Scope Rules)
 - **Scope discipline**: Only read files I explicitly name or point to. Do not read additional files to "get context," "understand the project," or "see how things connect" unless I ask you to. If you think reading more files would help, ask first. One sentence: "Want me to also read X?" Wait for my answer. This applies to every task in this project. No exceptions for "just checking" or "quick look."
@@ -46,6 +47,7 @@ Wok Dragon/
 ├── admin/
 │   └── index.html   # 管理員發券與可列印 QR 卡片後台 (/admin/)
 ├── assets/
+│   ├── brand/       # 官方 Logo、Favicon 與 QR 中央龍頭圖資 (dragon-head.png)
 │   └── dishes/      # 官方料理與節慶活動相片牆本地圖資
 ├── generated/       # AI 生成之數位菜單面板與實景修圖資產
 ├── css/
