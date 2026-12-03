@@ -193,7 +193,10 @@
 
   function initPasswordToggles() {
     document.querySelectorAll('.password-toggle-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
+      if (btn.dataset.toggleBound === '1') return;
+      btn.dataset.toggleBound = '1';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
         var targetId = btn.getAttribute('data-target');
         var input = targetId ? document.getElementById(targetId) : null;
         if (!input) return;
@@ -205,7 +208,11 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initPasswordToggles);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPasswordToggles);
+  } else {
+    initPasswordToggles();
+  }
 
   global.WokCoupon = {
     CONFIG: CONFIG,
