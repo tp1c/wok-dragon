@@ -47,7 +47,7 @@
       var svg = W.renderQrSvg(url, 5, 1);
       return (
         '<div class="print-card-item">' +
-          '<div class="print-card-brand">Wokdragon Loyalty</div>' +
+          '<div class="print-card-brand">wokdragon</div>' +
           '<div class="print-card-offer">' + W.escapeHtml(W.formatDiscount(c)) + '</div>' +
           '<div class="print-card-qr">' + svg + '</div>' +
           '<div class="print-card-code">' + W.escapeHtml(W.formatShortCode(c.short_code, true)) + '</div>' +

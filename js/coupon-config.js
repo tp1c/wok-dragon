@@ -137,8 +137,19 @@
     });
   }
 
-  function downloadQrPng(coupon) {
+  async function downloadQrPng(coupon) {
     if (typeof global.qrcode !== 'function') return;
+    if (document.fonts && document.fonts.load) {
+      try {
+        await Promise.all([
+          document.fonts.load('700 28px "Gotham Rounded"'),
+          document.fonts.load('500 18px "Gotham Rounded"')
+        ]);
+      } catch (e) {
+        // Fallback to sans-serif if font load fails
+      }
+    }
+
     var url = buildCouponUrl(coupon.qr_token);
     var qr = global.qrcode(0, 'M');
     qr.addData(url);
@@ -159,10 +170,25 @@
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, width, height);
 
+    var brandText = 'wokdragon';
+    var suffixText = '  |  ' + formatDiscount(coupon);
+    var brandFont = '700 28px "Gotham Rounded", sans-serif';
+    var suffixFont = '700 26px "Gotham Rounded", sans-serif';
+
+    ctx.font = brandFont;
+    var brandW = ctx.measureText(brandText).width;
+    ctx.font = suffixFont;
+    var suffixW = ctx.measureText(suffixText).width;
+    var startX = (width - (brandW + suffixW)) / 2;
+
+    ctx.textAlign = 'left';
+    ctx.font = brandFont;
+    ctx.fillStyle = '#d60270';
+    ctx.fillText(brandText, startX, 36);
+
+    ctx.font = suffixFont;
     ctx.fillStyle = '#171b00';
-    ctx.font = 'bold 26px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('WOK DRAGON  |  ' + formatDiscount(coupon), width / 2, 34);
+    ctx.fillText(suffixText, startX + brandW, 36);
 
     var topOffset = 54;
     for (var r = 0; r < count; r++) {
@@ -173,12 +199,13 @@
     }
 
     var textBase = topOffset + qrSize + 36;
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#d60270';
     ctx.font = 'bold 30px monospace';
     ctx.fillText(formatShortCode(coupon.short_code, true), width / 2, textBase);
 
     ctx.fillStyle = '#4a5416';
-    ctx.font = '18px sans-serif';
+    ctx.font = '500 18px "Gotham Rounded", sans-serif';
     ctx.fillText(
       getStoreLabel(coupon.valid_location, true) + '  •  Exp ' + formatEasternDate(coupon.expires_at),
       width / 2,
