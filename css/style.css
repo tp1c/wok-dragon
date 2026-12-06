@@ -923,6 +923,20 @@ a:focus-visible, button:focus-visible {
 .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
 .form-group { margin-bottom: 1.2rem; text-align: left; }
 .form-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--brand-green-ink); margin-bottom: 0.4rem; }
+.form-required { color: var(--brand-pink); }
+.delivery-details-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+.delivery-details-heading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand-green-ink);
+  margin-bottom: 0.9rem;
+}
 .form-input, .form-select, .form-textarea {
   width: 100%;
   background: #ffffff;
@@ -941,8 +955,10 @@ a:focus-visible, button:focus-visible {
 }
 .form-textarea { resize: vertical; min-height: 130px; }
 .contact-success { display: none; text-align: center; padding: 2rem 0; }
-.contact-success h3 { margin: 0.8rem 0 0.4rem; }
-.contact-success p { color: var(--text-secondary); }
+.contact-success h3 { margin: 0.8rem 0 0.5rem; }
+.contact-success p { color: var(--text-secondary); max-width: 520px; margin: 0 auto; }
+.contact-success .contact-success-note { font-size: 0.85rem; margin-top: 0.75rem; opacity: 0.85; }
+.contact-success .btn { margin-top: 1.4rem; }
 
 /* Footer */
 .footer {

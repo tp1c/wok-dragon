@@ -371,16 +371,69 @@ const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzySdDA4vNmMXiZ1NT
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const successNotice = document.getElementById('contact-success');
+  const resetBtn = document.getElementById('contact-reset-btn');
+  const subjectSelect = document.getElementById('contact-subject');
+  const deliveryGroup = document.getElementById('delivery-details-group');
+  const deliveryFields = [
+    document.getElementById('contact-delivery-app'),
+    document.getElementById('contact-order-date'),
+    document.getElementById('contact-order-number')
+  ].filter(Boolean);
+
   if (!form) return;
 
-  // Anti-bot: Record timestamp when contact form is initialized
-  const formInitTime = Date.now();
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
+
+  // Anti-bot: Record timestamp when contact form is initialized (or reset)
+  let formInitTime = Date.now();
+
+  function syncDeliveryFields() {
+    const isDelivery = Boolean(subjectSelect && subjectSelect.value === 'delivery');
+    if (deliveryGroup) {
+      deliveryGroup.hidden = !isDelivery;
+    }
+    deliveryFields.forEach(field => {
+      field.disabled = !isDelivery;
+      field.required = isDelivery;
+      if (!isDelivery) {
+        field.value = '';
+      }
+    });
+  }
+
+  function showSuccessNotice() {
+    form.style.display = 'none';
+    if (successNotice) {
+      successNotice.style.display = 'block';
+    }
+  }
+
+  function resetContactForm() {
+    form.reset();
+    syncDeliveryFields();
+    form.style.display = 'block';
+    if (successNotice) {
+      successNotice.style.display = 'none';
+    }
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+    formInitTime = Date.now();
+  }
+
+  syncDeliveryFields();
+  if (subjectSelect) {
+    subjectSelect.addEventListener('change', syncDeliveryFields);
+  }
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetContactForm);
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending Message...';
@@ -402,27 +455,39 @@ function initContactForm() {
       console.warn('Bot detected and silently dropped.');
       // Simulate realistic network delay for stealth
       await new Promise(resolve => setTimeout(resolve, 800));
-      form.style.display = 'none';
-      if (successNotice) successNotice.style.display = 'block';
-      setTimeout(() => {
-        form.reset();
-        form.style.display = 'block';
-        if (successNotice) successNotice.style.display = 'none';
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
-      }, 6000);
+      showSuccessNotice();
       return;
     }
 
+    const topic = formObject.subject || 'other';
     // Only genuine user submissions trigger conversion tracking
-    trackEvent('contact_form_submit', { form_id: 'contact-form' });
+    trackEvent('contact_form_submit', { form_id: 'contact-form', topic });
 
-    // Format customized subject line
-    const subjectSelect = form.querySelector('#contact-subject');
-    const subjectText = subjectSelect ? subjectSelect.options[subjectSelect.selectedIndex].text : 'General Question';
-    formObject._subject = `[Wokdragon Web] ${subjectText} from ${formObject.name || 'Customer'}`;
+    // Format customized subject line and embed delivery details in message body
+    const subjectText = subjectSelect && subjectSelect.selectedIndex >= 0
+      ? subjectSelect.options[subjectSelect.selectedIndex].text
+      : 'Inquiry';
+
+    if (topic === 'delivery') {
+      const deliveryApp = String(formObject.delivery_app || '').trim();
+      const orderDate = String(formObject.order_date || '').trim();
+      const orderNumber = String(formObject.order_number || '').trim();
+      formObject._subject = `[Wokdragon Web] Delivery Problem (${deliveryApp || 'App N/A'}) from ${formObject.name || 'Customer'}`;
+      formObject.message = [
+        '[Delivery Details]',
+        `Delivery App: ${deliveryApp}`,
+        `Order Date: ${orderDate}`,
+        `Order Number / Time: ${orderNumber}`,
+        '',
+        '[Message]',
+        String(formObject.message || '').trim()
+      ].join('\n');
+    } else {
+      delete formObject.delivery_app;
+      delete formObject.order_date;
+      delete formObject.order_number;
+      formObject._subject = `[Wokdragon Web] ${subjectText} from ${formObject.name || 'Customer'}`;
+    }
 
     try {
       await fetch(GAS_ENDPOINT, {
@@ -434,18 +499,8 @@ function initContactForm() {
         body: JSON.stringify(formObject)
       });
 
-      // Google Apps Script successfully triggered email send
-      form.style.display = 'none';
-      if (successNotice) successNotice.style.display = 'block';
-      setTimeout(() => {
-        form.reset();
-        form.style.display = 'block';
-        if (successNotice) successNotice.style.display = 'none';
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalBtnText;
-        }
-      }, 6000);
+      // Keep confirmation visible until user chooses to send another message
+      showSuccessNotice();
     } catch (err) {
       console.error('Contact form submission error:', err);
       if (submitBtn) {
