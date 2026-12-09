@@ -98,7 +98,7 @@
   </script>
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css?v=2.2.6">
+  <link rel="stylesheet" href="css/style.css?v=2.2.7">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXKMFQFT9F"></script>
@@ -609,7 +609,7 @@
             </div>
 
             <div class="loc-actions">
-              <a id="loc-directions" href="https://www.google.com/maps/dir//3393+Peachtree+Rd+NE,+Atlanta,+GA+30326,+United+States/@33.8466952,-84.4461499,12z/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <a id="loc-directions" href="https://www.google.com/maps/dir/?api=1&destination=Wokdragon%2C+3393+Peachtree+Rd+NE%2C+Atlanta%2C+GA+30326" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
                 <span>Get Directions (Google Maps)</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
               </a>
@@ -631,45 +631,28 @@
             </div>
           </div>
 
-          <!-- Self-Hosted Store Location Card (Zero third-party map dependency) -->
+          <!-- Interactive Google Map Embed -->
           <div class="loc-map-pane">
-            <div class="loc-visual-card">
-              <svg class="loc-map-bg-svg" viewBox="0 0 480 360" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-                <rect width="480" height="360" fill="#f4f7dc" />
-                <path d="M0 78H480M0 168H480M0 264H480M86 0V360M218 0V360M356 0V360" stroke="#e1e8b3" stroke-width="2" />
-                <path d="M-20 295L160 205L310 130L500 38" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
-                <path d="M95 -10L185 170L280 370" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
-                <path d="M-10 112L490 220" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
-                <rect x="232" y="182" width="110" height="68" rx="12" fill="#e9f0c2" stroke="#b5bd00" stroke-opacity="0.35" />
-                <rect x="100" y="90" width="96" height="58" rx="10" fill="#e9f0c2" stroke="#b5bd00" stroke-opacity="0.3" />
-              </svg>
-
-              <div class="loc-visual-top">
-                <span id="loc-card-area" class="loc-area-pill">Buckhead &bull; Atlanta, GA</span>
-                <span id="loc-card-landmark" class="loc-landmark-pill">Peachtree Rd NE</span>
-              </div>
-
-              <div class="loc-visual-center">
-                <div class="loc-pin-beacon" aria-hidden="true">
-                  <span class="loc-pin-ring"></span>
-                  <span class="loc-pin-core"></span>
-                </div>
-                <div class="loc-pin-card">
-                  <strong id="loc-card-name">Lenox Square Mall</strong>
-                  <span id="loc-card-address">3393 Peachtree Rd, Atlanta, GA 30326</span>
-                </div>
-              </div>
-
-              <div class="loc-visual-actions">
-                <button type="button" id="loc-copy-address" class="btn btn-secondary btn-sm">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  <span>Copy Address</span>
-                </button>
-                <a id="loc-map-open" href="https://www.google.com/maps/dir//3393+Peachtree+Rd+NE,+Atlanta,+GA+30326,+United+States/@33.8466952,-84.4461499,12z/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <span>Open in Maps</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                </a>
-              </div>
+            <div class="loc-map-frame-wrap">
+              <iframe
+                id="loc-map-iframe"
+                class="loc-google-map"
+                title="Wokdragon Lenox Square Mall Google Map"
+                src="https://maps.google.com/maps?q=Wokdragon%2C%203393%20Peachtree%20Rd%20NE%2C%20Atlanta%2C%20GA%2030326&t=&z=16&ie=UTF8&iwloc=B&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="loc-map-toolbar">
+              <button type="button" id="loc-copy-address" class="btn btn-secondary btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>Copy Address</span>
+              </button>
+              <a id="loc-map-open" href="https://www.google.com/maps/search/?api=1&query=Wokdragon%2C+3393+Peachtree+Rd+NE%2C+Atlanta%2C+GA+30326" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                <span>Open in Google Maps</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              </a>
             </div>
           </div>
         </div>
@@ -971,6 +954,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=2.0.6"></script>
+  <script src="js/main.js?v=2.0.7"></script>
 </body>
 </html>

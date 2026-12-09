@@ -125,12 +125,12 @@ let updateLiveHoursFunction = null;
 const locationData = {
   lenox: {
     name: 'Lenox Square Mall (Food Court)',
-    cardName: 'Lenox Square Mall',
-    area: 'Buckhead • Atlanta, GA',
-    landmark: 'Peachtree Rd NE',
     address: '3393 Peachtree Rd, Atlanta, GA 30326, USA',
     shortAddress: '3393 Peachtree Rd, Atlanta, GA 30326',
-    directionsUrl: 'https://www.google.com/maps/dir//3393+Peachtree+Rd+NE,+Atlanta,+GA+30326,+United+States/@33.8466952,-84.4461499,12z/',
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Wokdragon%2C+3393+Peachtree+Rd+NE%2C+Atlanta%2C+GA+30326',
+    mapSearchUrl: 'https://www.google.com/maps/search/?api=1&query=Wokdragon%2C+3393+Peachtree+Rd+NE%2C+Atlanta%2C+GA+30326',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=Wokdragon%2C%203393%20Peachtree%20Rd%20NE%2C%20Atlanta%2C%20GA%2030326&t=&z=16&ie=UTF8&iwloc=B&output=embed',
+    mapTitle: 'Wokdragon Lenox Square Mall Google Map',
     hoursMonSat: '10:30 am &ndash; 08:00 pm',
     hoursSun: '11:30 am &ndash; 07:00 pm',
     features: ['Food Court Seating', 'Lenox MARTA Station Adjacent', 'Fast Pickup Available'],
@@ -151,12 +151,12 @@ const locationData = {
   },
   chamblee: {
     name: 'Chamblee Location (Walmart Shopping Center)',
-    cardName: 'Chamblee Location',
-    area: 'Chamblee • DeKalb County, GA',
-    landmark: 'Chamblee Tucker Rd',
     address: '1891 Chamblee Tucker Rd Ste 4-2, Chamblee, GA 30341',
     shortAddress: '1891 Chamblee Tucker Rd Ste 4-2, Chamblee, GA 30341',
-    directionsUrl: 'https://www.google.com/maps/place/1891+Chamblee+Tucker+Rd+Ste+4-2,+Chamblee,+GA+30341,+USA/@33.8885917,-84.3123581,17z/',
+    directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=Wokdragon%2C+1891+Chamblee+Tucker+Rd+Ste+4-2%2C+Chamblee%2C+GA+30341',
+    mapSearchUrl: 'https://www.google.com/maps/search/?api=1&query=Wokdragon%2C+1891+Chamblee+Tucker+Rd+Ste+4-2%2C+Chamblee%2C+GA+30341',
+    mapEmbedUrl: 'https://maps.google.com/maps?q=Wokdragon%2C%201891%20Chamblee%20Tucker%20Rd%20Ste%204-2%2C%20Chamblee%2C%20GA%2030341&t=&z=16&ie=UTF8&iwloc=B&output=embed',
+    mapTitle: 'Wokdragon Chamblee Google Map',
     hoursMonSat: '10:30 am &ndash; 08:45 pm',
     hoursSun: '11:30 am &ndash; 07:45 pm',
     features: ['Free Spacious Parking', 'Walmart Shopping Center', 'Convenient Curbside & Pickup'],
@@ -192,10 +192,7 @@ function initLocationSwitcher() {
   const locHoursMonSat = document.getElementById('loc-hours-monsat');
   const locHoursSun = document.getElementById('loc-hours-sun');
   const locDeliveryBtns = document.getElementById('loc-delivery-buttons');
-  const locCardArea = document.getElementById('loc-card-area');
-  const locCardLandmark = document.getElementById('loc-card-landmark');
-  const locCardName = document.getElementById('loc-card-name');
-  const locCardAddress = document.getElementById('loc-card-address');
+  const locMapIframe = document.getElementById('loc-map-iframe');
   const locMapOpen = document.getElementById('loc-map-open');
   const locCopyBtn = document.getElementById('loc-copy-address');
   const locCopyLabel = locCopyBtn ? locCopyBtn.querySelector('span') : null;
@@ -263,11 +260,11 @@ function initLocationSwitcher() {
       if (locTitle) locTitle.textContent = data.name;
       if (locAddress) locAddress.textContent = data.address;
       if (locDirections) locDirections.href = data.directionsUrl;
-      if (locCardArea) locCardArea.textContent = data.area;
-      if (locCardLandmark) locCardLandmark.textContent = data.landmark;
-      if (locCardName) locCardName.textContent = data.cardName;
-      if (locCardAddress) locCardAddress.textContent = data.shortAddress;
-      if (locMapOpen) locMapOpen.href = data.directionsUrl;
+      if (locMapIframe) {
+        locMapIframe.src = data.mapEmbedUrl;
+        locMapIframe.title = data.mapTitle;
+      }
+      if (locMapOpen) locMapOpen.href = data.mapSearchUrl;
       if (locCopyLabel) locCopyLabel.textContent = 'Copy Address';
       if (locHoursMonSat) locHoursMonSat.innerHTML = `Mon - Sat: ${data.hoursMonSat}`;
       if (locHoursSun) locHoursSun.innerHTML = `Sunday: ${data.hoursSun}`;
