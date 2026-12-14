@@ -60,6 +60,7 @@ Wok Dragon/
 │   ├── main.js          # 抽屜導覽、菜單多標籤即時分類、即時美東營業時間、雙分店切換
 │   └── staff-portal.js  # 員工相機掃碼、圖片上傳解碼與 6 碼手動核銷
 └── pics/            # 使用者上傳備用高解析圖資 (如 Bourbon Chicken 實拍照)
+└── videos/          # AI 短影音素材、9:16 直式剪輯成品與社群上架包
 ```
 
 ## AI 虛擬員工團隊 (AI Employees Team)
