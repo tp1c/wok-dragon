@@ -2,8 +2,8 @@ name: Supabase Keep-Alive Ping
 
 on:
   schedule:
-    # Run every 3 days at 13:00 UTC (08:00 EST / 09:00 EDT)
-    - cron: '0 13 */3 * *'
+    # Run twice daily at 01:00 and 13:00 UTC (08:00/20:00 EST, 09:00/21:00 EDT)
+    - cron: '0 1,13 * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -12,12 +12,15 @@ jobs:
   keepalive:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Supabase PostgREST RPC
+      - name: Ping Supabase PostgREST RPC (3x)
         run: |
-          response=$(curl --fail-with-body --silent --show-error \
-            --retry 2 --retry-delay 5 --max-time 30 \
-            -X POST "https://zhtvpedofdsmpmbqrwbo.supabase.co/rest/v1/rpc/get_coupon_by_token" \
-            -H "apikey: sb_publishable__z8rON3__kM81fGdgvnJ9A_me5q2Hvq" \
-            -H "Content-Type: application/json" \
-            -d '{"p_token":"KEEPALIVEPING000"}')
-          echo "Supabase keep-alive response: $response"
+          for i in 1 2 3; do
+            response=$(curl --fail-with-body --silent --show-error \
+              --retry 2 --retry-delay 5 --max-time 30 \
+              -X POST "https://zhtvpedofdsmpmbqrwbo.supabase.co/rest/v1/rpc/get_coupon_by_token" \
+              -H "apikey: sb_publishable__z8rON3__kM81fGdgvnJ9A_me5q2Hvq" \
+              -H "Content-Type: application/json" \
+              -d "{\"p_token\":\"KEEPALIVEPING00${i}\"}")
+            echo "Ping ${i} response: $response"
+            if [ "$i" -lt 3 ]; then sleep 2; fi
+          done
