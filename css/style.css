@@ -739,6 +739,43 @@ a:focus-visible, button:focus-visible {
 .loc-detail-row { display: flex; align-items: flex-start; gap: 0.9rem; font-size: 1rem; color: var(--text-secondary); }
 .loc-detail-row strong { color: var(--brand-green-ink); }
 .loc-detail-row .icon { font-size: 1.15rem; color: var(--brand-green-mid); line-height: 1.4; }
+.loc-holiday-box {
+  background: var(--brand-orange-light);
+  border: 1px solid rgba(252, 76, 2, 0.28);
+  border-left: 4px solid var(--brand-orange);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.loc-holiday-box strong {
+  display: block;
+  color: var(--brand-green-ink);
+  margin-bottom: 0.4rem;
+}
+.loc-holiday-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.loc-holiday-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.loc-holiday-list .holiday-date {
+  font-weight: 600;
+  color: var(--brand-green-ink);
+}
+.loc-holiday-list .holiday-time {
+  font-weight: 500;
+}
+.loc-holiday-list .holiday-time.is-closed {
+  color: #b4143a;
+  font-weight: 700;
+}
 .loc-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 .loc-map-pane {
   position: relative;

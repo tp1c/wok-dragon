@@ -122,6 +122,12 @@ function initMenuFilter() {
 let currentActiveLocation = 'lenox';
 let updateLiveHoursFunction = null;
 
+const SHARED_HOLIDAY_OVERRIDES = {
+  '2026-12-25': { closed: true, label: 'Christmas Day' },
+  '2026-12-31': { openMin: 630, closeMin: 1080, openLabel: '10:30 AM', closeLabel: '6:00 PM', label: "New Year's Eve" },
+  '2027-01-01': { openMin: 630, closeMin: 1080, openLabel: '10:30 AM', closeLabel: '6:00 PM', label: "New Year's Day" }
+};
+
 const locationData = {
   lenox: {
     name: 'Lenox Square Mall (Food Court)',
@@ -133,6 +139,21 @@ const locationData = {
     mapTitle: 'Wokdragon Lenox Square Mall Google Map',
     hoursMonSat: '10:30 am &ndash; 08:00 pm',
     hoursSun: '11:30 am &ndash; 07:00 pm',
+    holidayHeading: 'Holiday Hours (Lenox Square):',
+    holidayHours: [
+      { date: 'Mon–Wed, Dec 21–23', time: '09:30 am &ndash; 09:00 pm' },
+      { date: 'Christmas Eve (Dec 24)', time: '09:30 am &ndash; 06:00 pm' },
+      { date: 'Christmas Day (Dec 25)', time: 'Closed', closed: true },
+      { date: "New Year's Eve (Dec 31)", time: '10:30 am &ndash; 06:00 pm' },
+      { date: "New Year's Day (Jan 1)", time: '10:30 am &ndash; 06:00 pm' }
+    ],
+    holidayOverrides: {
+      ...SHARED_HOLIDAY_OVERRIDES,
+      '2026-12-21': { openMin: 570, closeMin: 1260, openLabel: '9:30 AM', closeLabel: '9:00 PM', label: 'Holiday Extended Hours' },
+      '2026-12-22': { openMin: 570, closeMin: 1260, openLabel: '9:30 AM', closeLabel: '9:00 PM', label: 'Holiday Extended Hours' },
+      '2026-12-23': { openMin: 570, closeMin: 1260, openLabel: '9:30 AM', closeLabel: '9:00 PM', label: 'Holiday Extended Hours' },
+      '2026-12-24': { openMin: 570, closeMin: 1080, openLabel: '9:30 AM', closeLabel: '6:00 PM', label: 'Christmas Eve' }
+    },
     features: ['Food Court Seating', 'Lenox MARTA Station Adjacent', 'Fast Pickup Available'],
     platforms: [
       {
@@ -159,6 +180,17 @@ const locationData = {
     mapTitle: 'Wokdragon Chamblee Google Map',
     hoursMonSat: '10:30 am &ndash; 08:45 pm',
     hoursSun: '11:30 am &ndash; 07:45 pm',
+    holidayHeading: 'Holiday Hours (Chamblee):',
+    holidayHours: [
+      { date: 'Christmas Eve (Dec 24)', time: '10:30 am &ndash; 06:00 pm' },
+      { date: 'Christmas Day (Dec 25)', time: 'Closed', closed: true },
+      { date: "New Year's Eve (Dec 31)", time: '10:30 am &ndash; 06:00 pm' },
+      { date: "New Year's Day (Jan 1)", time: '10:30 am &ndash; 06:00 pm' }
+    ],
+    holidayOverrides: {
+      ...SHARED_HOLIDAY_OVERRIDES,
+      '2026-12-24': { openMin: 630, closeMin: 1080, openLabel: '10:30 AM', closeLabel: '6:00 PM', label: 'Christmas Eve' }
+    },
     features: ['Free Spacious Parking', 'Walmart Shopping Center', 'Convenient Curbside & Pickup'],
     platforms: [
       {
@@ -191,6 +223,7 @@ function initLocationSwitcher() {
   const locFeatures = document.getElementById('loc-features');
   const locHoursMonSat = document.getElementById('loc-hours-monsat');
   const locHoursSun = document.getElementById('loc-hours-sun');
+  const locHolidayHours = document.getElementById('loc-holiday-hours');
   const locDeliveryBtns = document.getElementById('loc-delivery-buttons');
   const locMapIframe = document.getElementById('loc-map-iframe');
   const locMapOpen = document.getElementById('loc-map-open');
@@ -268,6 +301,19 @@ function initLocationSwitcher() {
       if (locCopyLabel) locCopyLabel.textContent = 'Copy Address';
       if (locHoursMonSat) locHoursMonSat.innerHTML = `Mon - Sat: ${data.hoursMonSat}`;
       if (locHoursSun) locHoursSun.innerHTML = `Sunday: ${data.hoursSun}`;
+      if (locHolidayHours && data.holidayHours) {
+        locHolidayHours.innerHTML = `
+          <strong>${data.holidayHeading}</strong>
+          <ul class="loc-holiday-list">
+            ${data.holidayHours.map(item => `
+              <li>
+                <span class="holiday-date">${item.date}</span>
+                <span class="holiday-time${item.closed ? ' is-closed' : ''}">${item.time}</span>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      }
 
       if (locFeatures) {
         locFeatures.innerHTML = data.features.map(f => `
@@ -292,6 +338,49 @@ function initLocationSwitcher() {
 /* ==========================================================================
    Live Business Hours Status (Atlanta Eastern Time)
    ========================================================================== */
+function getScheduleForDate(locKey, dateKey, dayOfWeek) {
+  const loc = locationData[locKey];
+  const override = loc && loc.holidayOverrides ? loc.holidayOverrides[dateKey] : null;
+  if (override) {
+    return override;
+  }
+  const isChamblee = locKey === 'chamblee';
+  if (dayOfWeek === 0) {
+    return {
+      openMin: 690,
+      closeMin: isChamblee ? 1185 : 1140,
+      openLabel: '11:30 AM',
+      closeLabel: isChamblee ? '7:45 PM' : '7:00 PM'
+    };
+  }
+  return {
+    openMin: 630,
+    closeMin: isChamblee ? 1245 : 1200,
+    openLabel: '10:30 AM',
+    closeLabel: isChamblee ? '8:45 PM' : '8:00 PM'
+  };
+}
+
+function getNextOpenLabel(locKey, year, month, dayNum, currentMinutes, todaySchedule) {
+  if (!todaySchedule.closed && currentMinutes < todaySchedule.openMin) {
+    return `${todaySchedule.openLabel} today`;
+  }
+  const shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  for (let offset = 1; offset <= 7; offset++) {
+    const dt = new Date(Date.UTC(year, month - 1, dayNum + offset));
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(dt.getUTCDate()).padStart(2, '0');
+    const dateKey = `${y}-${m}-${d}`;
+    const dow = dt.getUTCDay();
+    const sched = getScheduleForDate(locKey, dateKey, dow);
+    if (!sched.closed) {
+      return offset === 1 ? `${sched.openLabel} tomorrow` : `${sched.openLabel} ${shortDays[dow]}`;
+    }
+  }
+  return 'soon';
+}
+
 function initLiveHours() {
   function updateStatus() {
     const statusPill = document.getElementById('live-status-pill');
@@ -303,52 +392,38 @@ function initLiveHours() {
       const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/New_York',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
         weekday: 'short',
         hour: '2-digit',
         minute: '2-digit',
         hourCycle: 'h23'
       }).formatToParts(new Date());
       const partValues = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const year = Number(partValues.year);
+      const month = Number(partValues.month);
+      const dayNum = Number(partValues.day);
+      const dateKey = `${partValues.year}-${partValues.month}-${partValues.day}`;
       const day = weekdayMap[partValues.weekday] ?? new Date().getDay();
       const hour = Number(partValues.hour) % 24;
       const min = Number(partValues.minute);
       const currentMinutes = hour * 60 + min;
 
-      const isChamblee = currentActiveLocation === 'chamblee';
-      let isOpen = false;
-      let closingTimeStr = '';
-      let openTimeStr = '';
-
-      if (day === 0) { // Sunday
-        const openMin = 690; // 11:30 AM
-        const closeMin = isChamblee ? 1185 : 1140; // Chamblee 7:45 PM (1185m), Lenox 7:00 PM (1140m)
-        closingTimeStr = isChamblee ? '7:45 PM' : '7:00 PM';
-
-        if (currentMinutes >= openMin && currentMinutes < closeMin) {
-          isOpen = true;
-        } else {
-          openTimeStr = currentMinutes < openMin ? '11:30 AM today' : '10:30 AM Mon';
-        }
-      } else { // Monday - Saturday
-        const openMin = 630; // 10:30 AM
-        const closeMin = isChamblee ? 1245 : 1200; // Chamblee 8:45 PM (1245m), Lenox 8:00 PM (1200m)
-        closingTimeStr = isChamblee ? '8:45 PM' : '8:00 PM';
-
-        if (currentMinutes >= openMin && currentMinutes < closeMin) {
-          isOpen = true;
-        } else {
-          openTimeStr = currentMinutes < openMin 
-            ? '10:30 AM today' 
-            : (day === 6 ? '11:30 AM Sun' : '10:30 AM tomorrow');
-        }
-      }
+      const todaySchedule = getScheduleForDate(currentActiveLocation, dateKey, day);
+      const isOpen = !todaySchedule.closed &&
+        currentMinutes >= todaySchedule.openMin &&
+        currentMinutes < todaySchedule.closeMin;
 
       if (isOpen) {
         statusPill.className = 'live-status-pill open';
-        statusText.innerHTML = `<span class="status-indicator-dot"></span> Open Now • Closes ${closingTimeStr}`;
+        const holidayTag = todaySchedule.label ? ` (${todaySchedule.label})` : '';
+        statusText.innerHTML = `<span class="status-indicator-dot"></span> Open Now${holidayTag} • Closes ${todaySchedule.closeLabel}`;
       } else {
+        const nextOpen = getNextOpenLabel(currentActiveLocation, year, month, dayNum, currentMinutes, todaySchedule);
+        const closedReason = todaySchedule.closed && todaySchedule.label ? ` (${todaySchedule.label})` : '';
         statusPill.className = 'live-status-pill closed';
-        statusText.innerHTML = `<span class="status-indicator-dot"></span> Closed • Opens ${openTimeStr}`;
+        statusText.innerHTML = `<span class="status-indicator-dot"></span> Closed${closedReason} • Opens ${nextOpen}`;
       }
     } catch (e) {
       console.warn('Live hours computation error', e);
