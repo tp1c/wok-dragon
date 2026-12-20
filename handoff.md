@@ -28,6 +28,6 @@
 - 內建預覽瀏覽器會遮蔽跨網域 `google.com` iframe 畫面且阻擋 `getUserMedia` 相機權限；檢視地圖與測試掃碼請直接於一般瀏覽器或手機 HTTPS 開啟 `https://wokdragon.com/`；Google 商家管理權限位於 `authuser=1`。
 
 ## 🕐 最後更新
-- 時間：2026-12-19 19:39
+- 時間：2026-12-19 19:41
 - 更新者：Antigravity @ DESKTOP-V8U57EU
-- Git push：待推
+- Git push：✅ 已推（`8b0bbb9`）
