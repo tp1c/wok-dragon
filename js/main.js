@@ -138,7 +138,7 @@ const locationData = {
     mapEmbedUrl: 'https://maps.google.com/maps?q=Wokdragon%2C%203393%20Peachtree%20Rd%20NE%2C%20Atlanta%2C%20GA%2030326&t=&z=16&ie=UTF8&iwloc=B&output=embed',
     mapTitle: 'Wokdragon Lenox Square Mall Google Map',
     hoursMonSat: '10:30 am &ndash; 08:00 pm',
-    hoursSun: '11:30 am &ndash; 07:00 pm',
+    hoursSun: '12:30 pm &ndash; 07:00 pm',
     holidayHeading: 'Holiday Hours (Lenox Square):',
     holidayHours: [
       { date: 'Mon–Wed, Dec 21–23', time: '09:30 am &ndash; 09:00 pm' },
@@ -178,8 +178,8 @@ const locationData = {
     mapSearchUrl: 'https://www.google.com/maps/search/?api=1&query=Wokdragon%2C+1891+Chamblee+Tucker+Rd+Ste+4-2%2C+Chamblee%2C+GA+30341',
     mapEmbedUrl: 'https://maps.google.com/maps?q=Wokdragon%2C%201891%20Chamblee%20Tucker%20Rd%20Ste%204-2%2C%20Chamblee%2C%20GA%2030341&t=&z=16&ie=UTF8&iwloc=B&output=embed',
     mapTitle: 'Wokdragon Chamblee Google Map',
-    hoursMonSat: '10:30 am &ndash; 08:45 pm',
-    hoursSun: '11:30 am &ndash; 07:45 pm',
+    hoursMonSat: '10:30 am &ndash; 08:00 pm',
+    hoursSun: '12:30 pm &ndash; 07:00 pm',
     holidayHeading: 'Holiday Hours (Chamblee):',
     holidayHours: [
       { date: 'Christmas Eve (Dec 24)', time: '10:30 am &ndash; 06:00 pm' },
@@ -344,20 +344,19 @@ function getScheduleForDate(locKey, dateKey, dayOfWeek) {
   if (override) {
     return override;
   }
-  const isChamblee = locKey === 'chamblee';
   if (dayOfWeek === 0) {
     return {
-      openMin: 690,
-      closeMin: isChamblee ? 1185 : 1140,
-      openLabel: '11:30 AM',
-      closeLabel: isChamblee ? '7:45 PM' : '7:00 PM'
+      openMin: 750,
+      closeMin: 1140,
+      openLabel: '12:30 PM',
+      closeLabel: '7:00 PM'
     };
   }
   return {
     openMin: 630,
-    closeMin: isChamblee ? 1245 : 1200,
+    closeMin: 1200,
     openLabel: '10:30 AM',
-    closeLabel: isChamblee ? '8:45 PM' : '8:00 PM'
+    closeLabel: '8:00 PM'
   };
 }
 
